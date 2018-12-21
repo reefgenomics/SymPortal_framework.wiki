@@ -104,7 +104,7 @@ To perform quality filtering SymPortal relies on the following core third party 
 __Additional dependencies__ (only required for UniFrac-based ordination analyses) 
 * [SumTrees](https://www.dendropy.org/programs/sumtrees.html): sumtrees.py
 * [MAFFT](https://mafft.cbrc.jp/alignment/software/)
-* [PHYLIPNEW](http://emboss.sourceforge.net/) __(please see the note on installing PHYLIPNEW below that details an alternative to compiling the executables yourself)__
+* [PHYLIPNEW](http://emboss.sourceforge.net/) __(please see the note on installing PHYLIPNEW below)__
 
 __Testing dependencies__
 
@@ -183,9 +183,6 @@ EMBOSS:6.6.0.0 PHYLIPNEW:3.69.650
 ##### Installing the PHYLIPNEW collection of commands
 
 In order to be able to compute UniFrac-based distance matrices and PCoA ordinations between sample and ITS2 type profiles, respectively, some further packages are required. These packages are all contained in the PHYLIPNEW package which is part of the [EMBOSS](http://emboss.sourceforge.net/) project. The PHYLIPNEW tar.gz can be downloaded from [here](ftp://emboss.open-bio.org/pub/EMBOSS/). There is a bit of knack to getting the PHYLIPNEW packages installed on a system. I recommend reading the answer to this question: [Can you give an example of how to install an EMBASSY package](http://emboss.sourceforge.net/docs/faq.html).
-
-Because the compilation of these executable can be difficult (due to library dependencies) I have also made the precompiled executables available [here](https://drive.google.com/drive/folders/1W0rw8UpW2-Ly1BLiIY-kCiZ8KsZMtzWc?usp=sharing). To 'install' these executables for use in SymPortal, download the .zip file, decompress it and copy the three executables into your `./lib/phylipnew/` directory. SymPortal will automatically check to see whether the required executables are found in your system's PATH. If not, it will search for them in this ./lib/phylipnew/ directory.
-
 
 #### 7. Checking your installation
 
