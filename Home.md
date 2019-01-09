@@ -4,7 +4,7 @@ For a brief introduction to the SymPortal framework see [here](https://github.co
 
 ### The SymPortal manuscript
 
-The manuscript associated with the SymPortal analytical framework will be available very soon.
+The manuscript associated with the SymPortal analytical framework will be available shortly.
 
 ### Running SymPortal
 
