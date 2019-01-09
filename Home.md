@@ -24,3 +24,5 @@ Whilst we would very much like to have a 'submit data' button on the webpage whi
 As a compromise, upload to the remote SymPortal instance is currently achieved via an upload link. To obtain an upload link please email <benjamin.hume@kaust.edu.sa>.
 
 By submitting your data to the central SymPortal.org database you will benefit from the full resolving power of the thousands of samples that have already been analyzed!
+
+For more information on data ownership and public access to the SymPortal remote database please see [here](https://github.com/didillysquat/SymPortal_framework/wiki/Data-ownership-and-accessibility-when-submitting-data-to-SymPortal).
