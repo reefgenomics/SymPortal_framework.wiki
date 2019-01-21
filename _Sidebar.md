@@ -27,5 +27,7 @@
 
 * #### [**Data ownership and accessibility**](https://github.com/didillysquat/SymPortal_framework/wiki/Data-ownership-and-accessibility-when-submitting-data-to-SymPortal)
 
+* #### [**SymPortal output documents**](https://github.com/didillysquat/SymPortal_framework/wiki/SymPortal-output-documents)
+
 
     
