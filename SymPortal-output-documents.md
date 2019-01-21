@@ -4,12 +4,12 @@
 The following documents may be output from SymPortal either as part of a data set submission, an analysis, or a standalone data output:
 
 [**count tables**]()
-* sequence count table (in absolute and relative terms)
-* ITS2 type profile count table (in absolute and relative terms)
+* sequence count tables (`...DIVs.absolute.txt` and `DIVs.relative.txt`)
+* ITS2 type profile count tables (`...profiles.absolute.txt` and `...profiles.relative.txt`)
 
-**stacked bar plots**
-* stacked bar plots of sequences in samples (.png and .svg)
-* stacked bar plots of ITS2 type profiles in samples (.png and .svg)
+[**stacked bar plots**]()
+* stacked bar plots of sequences in samples (.png and .svg; e.g. `...seq_abundance_stacked_bar_plot.png`)
+* stacked bar plots of ITS2 type profiles in samples (.png and .svg; e.g. `...type_profile_abundance_stacked_bar_plot.png`)
 
 **ordination information**
 * between sample, clade separated distance matrices (either Bray-Curtis or UniFrac derived)
@@ -20,6 +20,7 @@ The following documents may be output from SymPortal either as part of a data se
 * plots of the first two between ITS2 type profile PCoA coordinates (.png and .svg)
 
 **further information**
+* .fasta file providing sequence information for the sequences output (`...DIVs.fasta`)
 * pre-MED sequence abundance information
 
 ### Count tables
@@ -65,3 +66,26 @@ At the bottom of the table is the accession number (if available) or SymPortal d
 The average abundance of each of the sequence, as well as the standard deviation is also given. 
 The references relating to the associated Symbiodiniaceae species is listed. 
 Finally, meta information relating to the analysis is detailed.
+
+### Stacked bar plots
+The plots for both the sequences and ITS2 type profiles are designed to give a quick overview of the results. 
+#### Sequences
+If output as part of an analysis, the samples are ordered with those samples containing the most abundant ITS2 type profile being plotted first. If ordered by output as part of loading data into a database, the samples are ordered with those samples containing the most abundant sequences first.
+#### ITS2 type profiles
+Samples are ordered with those samples containing the most abundant ITS2 type profile being plotted first
+
+### Ordination information
+All outputs related to ordination information are clade separated given that sequences from some clades cannot be aligned.
+
+`.dist` files provide pair-wise distances either calculated using a BrayCurtis or UniFrac method.
+
+`.csv` files provide principal coordinate analysis coordinates from the corresponding `.dist` file
+
+`.png` and `.svg` files contain scatter plots of the first two coordinates in the corresponding `.csv` file.
+
+### Further information
+#### sequence nucleotide information
+a `.fasta` file is output that details the nucleotide sequences for each of the output sequences.
+
+#### pre-MED sequence information
+Some researchers may wish to work with sequence information prior to undergoing MED. As such, a pair of `.names` and `.fasta` that contain the sequence information prior to undergoing MED analysis are provided for each sample (these files can be found in the directory that held the original sequence information when performing analyses on a local SymPortal instance. These sequencing files will be provided to researchers who are running their analysis remotely by request).
