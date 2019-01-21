@@ -24,14 +24,13 @@ The following documents may be output from SymPortal either as part of a data se
 
 ### Count tables
 #### Sequence count tables
-These tables end : 
 These tables contain information relating to which ITS2 sequences were found in each of the dataset's samples.
 Quality control information is also provided within these tables.
 They are tab delimited tables generated from exactly the same information but given in terms of absolute and relative counts (denoted as `DIVs.absolute.txt` and `DIVs.relative.txt`, respectively).
 The absolute table contains the actual number of sequences returned for each sample.
 By contrast, the `DIVs.relative.txt` file details the number of sequences returned from each sample as a proportion of the total number of Symbiodiniaceae sequences (post-quality control, including MED) of that sample.
 
-The first column of the table is the database UID of the sample in question. The sample name is detailed next followed by 11 quality control parameter results that are:
+The first column of the table is the database UID of the sample in question. The sample name is detailed, next followed by 11 quality control parameter results that are:
 * _raw_contigs_ - The number of reads after mothurs make.contigs command is run
 * _post_qc_absolute_seqs_ - The absolute number of reads remaining after basic mothur-based quality control has been completed (not including size discrimination)
 * _post_qc_unique_seqs_ - The unique (distinct) number of reads remaining after basic mothur-based quality control has been completed (not including size discrimination). I.e. the number of lines in the the mothur generated .names file.
@@ -44,5 +43,25 @@ The first column of the table is the database UID of the sample in question. The
 * _post_med_absolute_ - The absolute number of sequences deposited into the database having gone through all QC, taxonomic screening and MED analysis.
 * _post_med_unique_ - The unique (distinct) number of sequences deposited into the database having gone through all QC, taxonomic screening and MED analysis.
 
+Following the QC reporting columns, the number of sequences that did not have a name associated with them are summated, split by clade.
 
+Finally, the sequences found in samples are listed sorted firstly by clade and then by abundance within the samples output. Samples that do not have a name are designated by their database uid followed by an '_' followed by the clade of the sequence. e.g. 70735_A refers to a sequence from clade A that has a uid of 70735 in the SymPortal database that the sample was loaded to.
 
+#### ITS2 type profile count tables
+These tables contain information relating to which ITS2 type profiles were found in each of the dataset's samples. 
+It is organised with ITS2 type profiles horizontally and samples vertically. For each ITS2 type profile the following attributes are listed:
+* _ITS2 type profile UID_ - The uid of the ITS2 type profile object in the SymPortal database that created the output
+* _Clade_ - The clade of the ITS2 type profile object
+* _Majority ITS2 sequence_ - A list of the sequences used to define the ITS2 type profile that were as the most abundant sequence in any one of the samples that were found to contain the type.
+* _Associated species_ - A list of formal species descriptions that contain ITS2 information that is related to the ITS2 type profile in question. N.B. This does NOT mean that the ITS2 type profile IS representative of these species.
+* _ITS2 type abundance local_ - The number of samples in which the ITS2 type profile was found within the set of samples output.
+* _ITS2 type abundance DB_ - The number of samples in which the ITS2 type profile was found within the entire SymPortal database from which the analysis was conducted.
+* _ITS2 type profile_ - The name of the ITS2 type profile.
+
+In the first column, under the ITS2 type profile meta information is the sample uid.
+In the second column the sample name.
+
+At the bottom of the table is the accession number (if available) or SymPortal database uid for each of the sequences used to define the type is given. 
+The average abundance of each of the sequence, as well as the standard deviation is also given. 
+The references relating to the associated Symbiodiniaceae species is listed. 
+Finally, meta information relating to the analysis is detailed.
