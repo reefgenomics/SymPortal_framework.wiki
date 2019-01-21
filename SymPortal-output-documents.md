@@ -1,17 +1,16 @@
-# This page is under development
 ## The output documents
 
 The following documents may be output from SymPortal either as part of a data set submission, an analysis, or a standalone data output:
 
-[**count tables**]()
+[**Count tables**](#count-tables)
 * sequence count tables (`...DIVs.absolute.txt` and `DIVs.relative.txt`)
 * ITS2 type profile count tables (`...profiles.absolute.txt` and `...profiles.relative.txt`)
 
-[**stacked bar plots**]()
+[**Stacked bar plots**](#stacked-bar-plots)
 * stacked bar plots of sequences in samples (.png and .svg; e.g. `...seq_abundance_stacked_bar_plot.png`)
 * stacked bar plots of ITS2 type profiles in samples (.png and .svg; e.g. `...type_profile_abundance_stacked_bar_plot.png`)
 
-**ordination information**
+[**Ordination information**](#ordination-information)
 * between sample, clade separated distance matrices (either Bray-Curtis or UniFrac derived)
 * between sample, PCoA coordinates
 * plots of the first two between sample PCoA coordinates (.png and .svg)
@@ -19,7 +18,7 @@ The following documents may be output from SymPortal either as part of a data se
 * between ITS2 type profile, PCoA coordinates
 * plots of the first two between ITS2 type profile PCoA coordinates (.png and .svg)
 
-**further information**
+[**Further information**](#further-information)
 * .fasta file providing sequence information for the sequences output (`...DIVs.fasta`)
 * pre-MED sequence abundance information
 
