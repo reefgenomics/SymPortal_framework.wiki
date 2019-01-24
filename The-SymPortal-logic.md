@@ -121,12 +121,12 @@ Importantly, all sequences identified as Symbiodiniaceae in origin at this stage
 After taxonomic screening Symbiodiniaceae sequences are size screened. This is done with hard cut-offs that were determined empirically as 50 bp +- the average size of the smallest and largest clades (clade A 234 bp, cladeB 266). These cutoffs are max=310, min=184. At this stage, the Symbiodiniaceae sequences are written to disk separated by taxonomic clade (A-I) in preparation for MED analysis. [[top]](#contents)
 
 ### MED decomposition
-The aim of the minimum entropy decomposition in the SymPortal pipeline is to identify MED nodes within a given set of sequences and assign each sequence within the dataset to one of these MED nodes.
-In practice this means that sequences that contain uncommon SNPs, that may otherwise remain unused in the analysis, may count towards the abundance of a more common sequence.
+The aim of the minimum entropy decomposition (MED) in the SymPortal pipeline is to identify MED nodes within a given set of sequences and assign each sequence within the dataset to one of these MED nodes.
+In practice, this means that sequences that contain uncommon SNPs, that may otherwise remain unused in the analysis, may count towards the abundance of a more common sequence.
 For a more detailed description of how MED nodes are derived, please see the excellent explanation in the [MED manuscript](https://www.nature.com/articles/ismej2014195).
 In brief, MED nodes are determined by looking at each nucleotide position in the set of sequences, and seeing which of these positions are most informative in differentiating between the sequences of the dataset.
 In practice, the MED nodes resulting from a decomposition analysis are often the more common sequences from the dataset.
-Performing a MED analysis will usually decrease the number of unique sequences in the data.
+Performing a MED analysis will usually decrease the number of unique sequences in the dataset.
 As such, advantages to computation are also gained from performing a decomposition.
 
 A [MED decomposition is run](https://www.nature.com/articles/ismej2014195) using a dynamic M value set as the largest of 4 or 0.004 * the number of sequences being decomposed. MED nodes are read in from the analysis output and are eventually used to create the _**data_set_sample_sequence**_ and _**reference_sequence**_ objects of the database. However, before we take a closer look at these two objects we must first take a closer look at the _**clade_collection**_ object. [[top]](#contents)
