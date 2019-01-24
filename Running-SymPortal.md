@@ -50,15 +50,15 @@ $ ./main.py --load /path/to/example_data_location --name first_loading --num_pro
 ```
 Passing a data_sheet at loading also allows for custom sample names to be associated to each of the fastq.gz pairs. If no data_sheet is provided, sample names will be generated automatically from the name of the respective fastq.gz pairs.
 
-To switch off the automatic generation of plots (stacked bar charts for the count tables and scatter plots of the clade separated PCoA coordinates), the ```--noFig``` flag can be passed as an argument.
+To switch off the automatic generation of plots (stacked bar charts for the count tables and scatter plots of the clade separated PCoA coordinates), the ```--no_figures``` flag can be passed as an argument.
 ```console
-$ ./main.py --load /path/to/example_data_location --name first_loading --num_proc 3 --data_sheet /path/to/example_data_location/smith_et_al_meta_input.xlxs --noFig
+$ ./main.py --load /path/to/example_data_location --name first_loading --num_proc 3 --data_sheet /path/to/example_data_location/smith_et_al_meta_input.xlxs --no_figures
 ```
-To switch off the ordination component of the data_loading the ```--noOrd``` flag may be passed.
+To switch off the ordination component of the data_loading the ```--no_ordinations``` flag may be passed.
 ```console
-$ ./main.py --load /path/to/example_data_location --name first_loading --num_proc 3 --data_sheet /path/to/example_data_location/smith_et_al_meta_input.xlxs --noOrd
+$ ./main.py --load /path/to/example_data_location --name first_loading --num_proc 3 --data_sheet /path/to/example_data_location/smith_et_al_meta_input.xlxs --no_ordinations
 ```
-Both the ```--noFig``` and ```--noOrd``` flags may be passed simultaneously.
+Both the ```--no_figures``` and ```--no_ordinations``` flags may be passed simultaneously.
 
 ##### A note on running SymPortal with multiple processors
 SymPortal has been designed to take advantage of multi-processor environments and is parallelised wherever possible. However, the somewhat simple SQLite database that the local framework comes setup with by default (for sake of simplicity) has limited support for handling simultaneous requests to write. As such, whilst all of the SymPortal functions may be run with multiple processors, when using the default SQLite database, the chances of a 'timeout' failure or conflict will increase with the number of processors used. In general a small degree of parallelisation, e.g. ```--num_proc 3```, should be very unlikely to cause any issue. To robustly run SymPortal in a highly parallelised manner, the SQLite database should be upgraded to a server based PostgreSQL database.
@@ -93,7 +93,7 @@ e.g.
 $ ./main.py --analyse '1,2,5' --name second_analysis --num_proc 3
 ```
 
-Similar to running a DataSet loading, the ```--noFig``` and ```--noOrd``` flags may be passed (no figure output; no ordination or similarity calculations).
+Similar to running a DataSet loading, the ```--no_figures``` and ```--no_ordinations``` flags may be passed (no figure output; no ordination or similarity calculations).
 
 N.B. only the datasets that have been listed as part of the ```--analyse``` command (e.g. datasets with UIDs 1, 2, and 5 above) will be used to generate ITS2 type profiles. E.g. if there was another dataset loaded into the database (e.g. UID 6) this dataset would have absolutely no influence of the analysis results for the above command.
 
