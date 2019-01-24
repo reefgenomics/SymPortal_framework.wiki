@@ -1,6 +1,6 @@
 ## The output documents
 
-The following documents may be output from SymPortal either as part of a data set submission, an analysis, or a standalone data output:
+The following documents may be output from SymPortal either as part of a dataset loading, an analysis, or a standalone data output:
 
 [**Count tables**](#count-tables)
 * sequence count tables (`...DIVs.absolute.txt` and `DIVs.relative.txt`)

@@ -33,7 +33,7 @@ e.g.
 
 `"user_email"   :   "undefined"` --> `"user_name"   :   "bcchume@symportal.com"`
 
-You will not be contacted on this email, it will only be used to log your details with the data_set and data_analysis objects. It will also be appended to output results.
+You will not be contacted on this email, it will only be used to log your details with the DataSet and DataAnalysis objects. It will also be appended to output results.
 
 
 #### 3. Setting up the Python environment
@@ -72,11 +72,11 @@ The first command will create the file **dbApp/migrations/0001_initial.py**. And
 
 #### 5. Populating the local database with SymPortal's reference_sequences
 
-An important aspect of the SymPortal framework is its enforced standardisation of data. The framework's quality controls ensure that all submitted sequence data goes from raw input to output following the same set of standards. 
+An important aspect of the SymPortal framework is its enforced standardisation of data. The framework's quality controls ensure that all loaded sequence data goes from raw input to output following the same set of standards. 
 
 One key part of this standardisation is the naming of sequences. The same nucleotide sequence should always have the same name and these nucleotide sequences should always represent the same region of the rDNA.
 
-To ensure that SymPortal maintains good agreement with the important sequence names already existing in the literature, e.g. A1, D1, D4, D6, C1, C3, C15 and C21 to name just a few, the SymPortal database has been initialised using a carefully curated collection of > 350 commonly found sequences. However, ITS2 sequence diversity is immense and many thousands of sequences have already been submitted to SymPortal.org. To assign identities to these sequences SymPortal generates systematic alphanumeric identifiers, e.g. C3ac or D1cd. However, given the immensity of ITS2 sequence diversity, not all sequences are given names. Only those sequences defined as DIVs and used to define ITS2 type profiles are named. I.e. only sequences used to characterise putative _Symbiodinium_ taxa are named.
+To ensure that SymPortal maintains good agreement with the important sequence names already existing in the literature, e.g. A1, D1, D4, D6, C1, C3, C15 and C21 to name just a few, the SymPortal database has been initialised using a carefully curated collection of > 350 commonly found sequences. However, ITS2 sequence diversity is immense and many thousands of sequences have already been loaded to SymPortal.org. To assign identities to these sequences SymPortal generates systematic alphanumeric identifiers, e.g. C3ac or D1cd. However, given the immensity of ITS2 sequence diversity, not all sequences are given names. Only those sequences defined as DIVs and used to define ITS2 type profiles are named. I.e. only sequences used to characterise putative _Symbiodinium_ taxa are named.
 
 A SymPortal analysis run locally is not integrated with the central SymPortal.org database. Whilst the local analysis could also generate alphanumeric identifiers, doing so would risk assigning alphanumeric identifiers that were inconsistent with the SymPortal.org database. I.e. more than one name could be associated to a single sequence or vice versa. To prevent an inconsistent mapping from arising, local runs of SymPortal do not generate alphanumeric identifiers for sequences that are currently unnamed. For DIVs output from local analyses, an alphanumeric identifier will be used if available; otherwise the UID from the local database will be used instead.
 
@@ -191,10 +191,10 @@ If you have set up SymPortal correctly, you should see the following when you ru
 ```console
 $ ./main.py
 /path/to/repo/SymPortal_framework/db.sqlite3
-usage: main.py [-h] [--submit path_to_dir] [--display_data_sets]
+usage: main.py [-h] [--load path_to_dir] [--display_data_sets]
                [--analyse data_set IDs]
                [--print_output data_set IDs, analysis ID] [--display_analyses]
                [--num_proc NUM_PROC] [--name NAME] [--description DESCRIPTION]
                [--db_version DB_VERSION] [--vacuum_database]
-main.py: error: one of the arguments --submit --display_data_sets --analyse --print_output --display_analyses --vacuum_database is required
+main.py: error: one of the arguments --load --display_data_sets --analyse --print_output --display_analyses --vacuum_database is required
 ```

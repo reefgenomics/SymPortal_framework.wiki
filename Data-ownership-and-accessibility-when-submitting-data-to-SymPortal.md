@@ -6,7 +6,7 @@ It is the aim of the SymPortal team that this page be an evolving reference. As 
 
 ### Submitting data to the SymPortal database and accessibility of data
 
-By submitting data to the remote SymPortal instance hosted on SymPortal.org users agree to have their data submitted to the remote SymPortal database, and have it used as part of SymPortal analyses that are run. This means that their data will be used by the SymPortal analysis to inform on the resolutions of all other samples that are part of the same analysis which their data is a part of.
+By submitting data to the remote SymPortal instance hosted on SymPortal.org users agree to have their data loaded into the remote SymPortal database, and have it used as part of SymPortal analyses that are run. This means that their data will be used by the SymPortal analysis to inform on the resolutions of all other samples that are part of the same analysis which their data is a part of.
 With respect to users’ unpublished data within the database, the only information that will be accessible to other users is the frequency at which each ITS2 type profile is identified across the database and of course, the information will be anonymised. This is the only information (that is not associated with the user’s own samples), generated from unpublished data, that will be shared with end users.
 
 Should a researcher want to remove their data from the SymPortal framework (whilst it is still unpublished), this is not a problem. 
@@ -35,13 +35,13 @@ In this way, and coupled with the powerful Django API that allows Python3-based 
 
 ### Updates of the SymPortal database and analyses
 
-Presently, submissions to the remote SymPortal instance are relatively infrequent.
+Presently, loadings to the remote SymPortal instance are relatively infrequent.
 As such, new analyses are conducted for every new submission of data.
 However, as submissions of data – hopefully – become more frequent, running a new analysis for every newly submitted dataset will become impractical.
-Rather, datasets will be submitted to the SymPortal remote database as they are received on a continuous basis, but analyses of the datasets housed in the remote database will be conducted at set intervals (likely once a week to begin with).
+Rather, datasets will be loaded to the SymPortal remote database as they are received on a continuous basis, but analyses of the datasets housed in the remote database will be conducted at set intervals (likely once a week to begin with).
 Researchers submitting to the remote instance of SymPortal will therefore have to wait until the next analysis is run before having access to their outputs.
 
-With every new dataset submitted to the SymPortal framework’s database, the amount of sequencing information available for use in the SymPortal analysis will increase.
+With every new dataset loaded into the SymPortal framework’s database, the amount of sequencing information available for use in the SymPortal analysis will increase.
 Effectively, each sequential analysis will have access to a more resource-rich version of the database.
 In this way, subtle differences between the identities of the ITS2 type profiles discovered in consecutive analyses may occur as SymPortal’s power to resolve improves.
 As such, when comparing outputs from two different SymPortal analyses it will be helpful to consider which datasets from the SymPortal database were included in the given analyses.
