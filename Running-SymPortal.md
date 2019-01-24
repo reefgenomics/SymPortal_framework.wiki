@@ -95,6 +95,8 @@ $ ./main.py --analyse '1,2,5' --name second_analysis --num_proc 3
 
 Similar to running a data_set submission, the ```--noFig``` and ```--noOrd``` flags may be passed (no figure output; no ordination or similarity calculations).
 
+N.B. only the datasets that have been listed as part of the ```--analyse``` command (e.g. datasets with UIDs 1, 2, and 5 above) will be used to generate ITS2 type profiles. E.g. if there was another dataset loaded into the database (e.g. UID 6) this dataset would have absolutely no influence of the analysis results for the above command.
+
 #### Checking data_analysis instances
 The ID, name and time stamp of completed data_analysis instances can be output by running the following command:
 ```console
