@@ -33,7 +33,7 @@ Download the dataset from [here](https://drive.google.com/drive/folders/1qOZy7jb
 
 ***
 
-### Submitting data
+### Loading data
 The first step of analysing any dataset is to load it into the SymPortal framework's database. In this step, SymPortal will perform all quality control filtering of the sequence data and convert the raw sequence data into database objects such as **DataSet**, **DataSetSample**, **CladeCollection**, **DataSetSampleSequence** and **ReferenceSequence**. For more information on the database objects and how to query the database, please see the [Querying the SymPortal database page](https://github.com/didillysquat/SymPortal_framework/wiki/Querying-the-SymPortal-database). As part of a DataSet loading, SymPortal will output a count table of the ITS2 sequences returned from each of the **DataSetSample**s in the **DataSet**. A plot visualizing this count table will also be produced.  In addition, SymPortal will generate clade separated, between sample pairwise distance matrices (BrayCurtis-based by default). By default SymPortal will also run a principal coordinate analysis (PCoA) on these distance matrices and return the coordinates of the principal components for each **DataSetSample**.
 
 To load a dataset to the database:
