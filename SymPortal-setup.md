@@ -23,15 +23,15 @@ becomes (key only for example)
 
 Save the modified **settings.py**.
 
-#### 2b. Configure sp_config (optional)
+#### 2b. Configure sp_config.py
 
-Replace the value for the `user_name` and `user_email` keys in the **sp_config** file.
+Replace the value for the `user_name` and `user_email` variables in the **sp_config.py** file.
 
 e.g. 
 
-`"user_name"   :   "undefined"` --> `"user_name"   :   "bcchume"`
+`user_name = "undefined"` --> `user_name = "bcchume"`
 
-`"user_email"   :   "undefined"` --> `"user_name"   :   "bcchume@symportal.com"`
+`user_email = "undefined"` --> `user_email = "bcchume@symportal.org"`
 
 You will not be contacted on this email, it will only be used to log your details with the DataSet and DataAnalysis objects. It will also be appended to output results.
 
@@ -55,19 +55,23 @@ To install the libraries SymPortal depends on, from within your Python environme
 
 #### 4. Creating the database
 
-SymPortal stores its results in a SQL database. This database can be either a [SQLite](https://www.sqlite.org) or [PostgreSQL](https://www.postgresql.org) database.
+SymPortal stores its results in a SQL database. 
+This database can be either a [SQLite](https://www.sqlite.org) or [PostgreSQL](https://www.postgresql.org) database.
 
-By default, SymPortal is configured to create a SQLite database. This is the simplest configuration. If you are an advanced user and are considering running SymPortal with multiple processors to improve performance, read [this section](https://github.com/SymPortal/SymPortal_framework/wiki/Running-SymPortal#a-note-on-running-symportal-with-multiple-processors).
+By default, SymPortal is configured to create a SQLite database. 
+This is the simplest configuration. 
+If you are an advanced user and are considering running SymPortal with multiple processors to improve performance, read [this section](https://github.com/SymPortal/SymPortal_framework/wiki/Running-SymPortal#a-note-on-running-symportal-with-multiple-processors).
 
-To create the SQLite database and automatically populate it with the tables defined in the **dbApp/models.py** file we will use the `makemigrations` and `migrate` commands from the [Django API](https://www.djangoproject.com/) via the **manage.py** entry point.
+To create the SQLite database and automatically populate it with the tables defined in the **dbApp/models.py** file we will use the `migrate` command from the [Django API](https://www.djangoproject.com/) via the **manage.py** entry point.
+The migration files used to create the tables in your SQLite database have already been created and located [here](https://github.com/didillysquat/SymPortal_framework/tree/master/dbApp/migrations).'
 
 Enter your Python environment and change into the **SymPortal_framework** directory. Then run:
 ```shell
-$ python3.6 manage.py makemigrations
 $ python3.6 manage.py migrate
 ```
 
-The first command will create the file **dbApp/migrations/0001_initial.py**. And the second command will create **db.sqlite3** in your working directory. This is your SQLite database populated with empty tables.
+This command will create the **db.sqlite3** file in your working directory. 
+This is your SQLite database populated with empty tables.
 
 
 #### 5. Populating the local database with SymPortal's reference_sequences
@@ -90,7 +94,6 @@ Simply run:
 ```shell
 $ python3.6 populate_db_ref_seqs.py
 ```
-
 
 #### 6. Third party dependencies
 
@@ -186,15 +189,23 @@ In order to be able to compute UniFrac-based distance matrices and PCoA ordinati
 
 #### 7. Checking your installation
 
-If you have set up SymPortal correctly, you should see the following when you run `main.py`:
-
+If you have set up SymPortal correctly, you should be able to run the test.py module successfully.
+Ensure that you are within the SymPortal_framework root directory and you have your virtual environment activated (if you are using one).
 ```console
-$ ./main.py
-/path/to/repo/SymPortal_framework/db.sqlite3
-usage: main.py [-h] [--load path_to_dir] [--display_data_sets]
-               [--analyse data_set IDs]
-               [--print_output data_set IDs, analysis ID] [--display_analyses]
-               [--num_proc NUM_PROC] [--name NAME] [--description DESCRIPTION]
-               [--db_version DB_VERSION] [--vacuum_database]
-main.py: error: one of the arguments --load --display_data_sets --analyse --print_output --display_analyses --vacuum_database is required
+$ python3 -m tests.tests
+```
+This will perform two loadings and one data analysis.
+
+The end of the output should look similar to:
+```console
+Plotting between its2 type profile distances
+Distance plots output to:
+/Users/humebc/Documents/testing_2/SymPortal_framework/outputs/analyses/1/between_its2_type_profile_distances/C/2019-01-29_06-38-26.198583_between_its2_type_prof_dist_clade_C.svg
+/Users/humebc/Documents/testing_2/SymPortal_framework/outputs/analyses/1/between_its2_type_profile_distances/C/2019-01-29_06-38-26.198583_between_its2_type_prof_dist_clade_C.png
+data_analysis ID is: 1
+Analysis testing SUCCESSFUL
+Deleting /Users/humebc/Documents/testing_2/SymPortal_framework/outputs/analyses/1
+Output directory deleted
+test data_analysis 1 deleted
+testing complete
 ```
