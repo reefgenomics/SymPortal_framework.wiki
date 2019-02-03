@@ -6,23 +6,27 @@ It will also cover some lower level functionality including:
 * **[Data output - independent of loading or analysis](https://github.com/SymPortal/SymPortal_framework/wiki/Running-SymPortal#data-output---independent-of-loading-or-analysis)**
 * **[Generating within clade, pairwise UniFrac distances and PCoA](https://github.com/SymPortal/SymPortal_framework/wiki/Running-SymPortal#generating-within-clade-pairwise-unifrac-distances-and-pcoa)**
 
-This guide assumes you already have [SymPortal set up](https://github.com/SymPortal/SymPortal_framework/wiki/SymPortal-setup) and uses the same example dataset that is used in the [SymPortal manuscript] (coming soon). This dataset can be downloaded from [here](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing).
+This guide assumes you already have [SymPortal setup](https://github.com/SymPortal/SymPortal_framework/wiki/SymPortal-setup) and uses the same example dataset that is used in the [SymPortal manuscript] (coming soon). This dataset can be downloaded from [here](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing).
 
-To check that you have SymPortal setup correctly:
+If you have set up SymPortal correctly, you should be able to run the test.py module successfully.
+Ensure that you are within the SymPortal_framework root directory and you have your virtual environment activated (if you are using one).
 ```console
-$ ./main.py
+$ python3 -m tests.tests
 ```
+This will perform two loadings and one data analysis.
 
-This command should produce an output similar to:
-
+The end of the output should look similar to:
 ```console
-/path/to/repo/SymPortal_framework/db.sqlite3
-usage: main.py [-h] [--load path_to_dir] [--display_data_sets]
-               [--analyse data_set IDs]
-               [--print_output_types data_set IDs, analysis ID] [--display_analyses]
-               [--num_proc NUM_PROC] [--name NAME] [--description DESCRIPTION]
-               [--db_version DB_VERSION] [--vacuum_database]
-main.py: error: one of the arguments --load --display_data_sets --analyse --print_output_types --display_analyses --vacuum_database is required
+Plotting between its2 type profile distances
+Distance plots output to:
+/Users/humebc/Documents/testing_2/SymPortal_framework/outputs/analyses/1/between_its2_type_profile_distances/C/2019-01-29_06-38-26.198583_between_its2_type_prof_dist_clade_C.svg
+/Users/humebc/Documents/testing_2/SymPortal_framework/outputs/analyses/1/between_its2_type_profile_distances/C/2019-01-29_06-38-26.198583_between_its2_type_prof_dist_clade_C.png
+data_analysis ID is: 1
+Analysis testing SUCCESSFUL
+Deleting /Users/humebc/Documents/testing_2/SymPortal_framework/outputs/analyses/1
+Output directory deleted
+test data_analysis 1 deleted
+testing complete
 ```
 
 ***
@@ -34,7 +38,9 @@ Download the dataset from [here](https://drive.google.com/drive/folders/1qOZy7jb
 ***
 
 ### Loading data
-The first step of analysing any dataset is to load it into the SymPortal framework's database. In this step, SymPortal will perform all quality control filtering of the sequence data and convert the raw sequence data into database objects such as **DataSet**, **DataSetSample**, **CladeCollection**, **DataSetSampleSequence** and **ReferenceSequence**. For more information on the database objects and how to query the database, please see the [Querying the SymPortal database page](https://github.com/didillysquat/SymPortal_framework/wiki/Querying-the-SymPortal-database). As part of a DataSet loading, SymPortal will output a count table of the ITS2 sequences returned from each of the **DataSetSample**s in the **DataSet**. A plot visualizing this count table will also be produced.  In addition, SymPortal will generate clade separated, between sample pairwise distance matrices (BrayCurtis-based by default). By default SymPortal will also run a principal coordinate analysis (PCoA) on these distance matrices and return the coordinates of the principal components for each **DataSetSample**.
+The first step of analysing any dataset is to load it into the SymPortal framework's database. 
+In this step, SymPortal will perform all quality control filtering of the sequence data and convert the raw sequence data into database objects such as **DataSet**, **DataSetSample**, **CladeCollection**, **DataSetSampleSequence** and **ReferenceSequence**.
+For more information on the database objects and how to query the database, please see the [Querying the SymPortal database page](https://github.com/didillysquat/SymPortal_framework/wiki/Querying-the-SymPortal-database). As part of a DataSet loading, SymPortal will output a count table of the ITS2 sequences returned from each of the **DataSetSample**s in the **DataSet**. A plot visualizing this count table will also be produced.  In addition, SymPortal will generate clade separated, between sample pairwise distance matrices (BrayCurtis-based by default). By default SymPortal will also run a principal coordinate analysis (PCoA) on these distance matrices and return the coordinates of the principal components for each **DataSetSample**.
 
 To load a dataset to the database:
 ```console
@@ -107,7 +113,9 @@ $ ./main.py --display_analyses
 ***
 
 ### Data output - independent of loading or analysis
-Count tables for ITS2 sequence and ITS2 type profile abundances are output automatically during data loading and analyses, respectively. However, these count tables may also be output independent of a loading or analysis. Corresponding plots will also be output.
+Count tables for ITS2 sequence and ITS2 type profile abundances are output automatically during data loading and analyses, respectively. 
+However, these count tables may also be output independent of a loading or analysis. 
+Corresponding plots will also be output.
 
 To output only the ITS2 sequence count table (i.e. equivalent to the count table output after a DataSet loading):
 
@@ -120,7 +128,8 @@ DIV table output files:
 ./outputs/non_analysis/1.DIVs.fasta
 ```
 
-To output both ITS2 sequence and ITS2 type profile count tables (i.e. equivalent to the count tables output during an analysis):
+To output both ITS2 sequence and ITS2 type profile count tables 
+(i.e. equivalent to the count tables output during an analysis):
 
 ```console
 $ ./main.py --print_output_types 1 --data_analysis_id 1 --num_proc 3
@@ -132,13 +141,31 @@ ITS2 type profile output files:
 /SymPortal_framework/outputs/1/1_1.profiles.absolute.txt
 /SymPortal_framework/outputs/1/1_1.profiles.relative.txt
 ```
+
 For either output type, multiple DataSet IDs may be passed:
 
 ```console
-$ ./main.py --print_output_types '1,3,5' --data_analysis_id 1 --num_proc 3
+$ ./main.py --print_output_types 1,3,5 --data_analysis_id 1 --num_proc 3
 ```
 
 This may be useful when only wanting to output a subset of the DataSet objects that were input to an analysis.
+
+In addition to outputting count tables for given DataSet and DataAnalysis objects it is also possible to produce 
+the above outputs for a given set of DataSetSample objects (samples).
+These samples can be from multiple DataSet objects.
+
+To output the ITS2 sequence count tables for a collection of samples, irrespective of a fixed collection of DataSet 
+objects, a commar separated value you can be passed to the ``--print_output_seqs_sample_set`` flag.
+
+```console
+$ ./main.py --print_output_seqs_sample_set 1221,1222,1223,1224,6748,4789 --num_proc 3
+```
+
+The equivalent command to output the ITS2 type profile count tables, as well as the ITS2 sequence count tables is:
+
+```console
+$ ./main.py --print_output_types_sample_set 1221,1222,1223,1224,6748,4789, --data_analysis_id 8 --num_proc 3
+```
 ***
 
 ### Generating within clade, pairwise distances and PCoA
