@@ -3,7 +3,7 @@
 The following documents may be output from SymPortal either as part of a dataset loading, an analysis, or a standalone data output:
 
 [**Count tables**](#count-tables)
-* sequence count tables (`...DIVs.absolute.txt` and `DIVs.relative.txt`)
+* sequence count tables (`...seqs.absolute.txt` and `seqs.relative.txt`)
 * ITS2 type profile count tables (`...profiles.absolute.txt` and `...profiles.relative.txt`)
 
 [**Stacked bar plots**](#stacked-bar-plots)
@@ -19,7 +19,7 @@ The following documents may be output from SymPortal either as part of a dataset
 * plots of the first two between ITS2 type profile PCoA coordinates (.png and .svg)
 
 [**Further information**](#further-information)
-* .fasta file providing sequence information for the sequences output (`...DIVs.fasta`)
+* .fasta file providing sequence information for the sequences output (`...seqs.fasta`)
 * pre-MED sequence abundance information
 
 ### Count tables
@@ -28,7 +28,7 @@ These tables contain information relating to which ITS2 sequences were found in 
 Quality control information is also provided within these tables.
 They are tab delimited tables generated from exactly the same information but given in terms of absolute and relative counts (denoted as `DIVs.absolute.txt` and `DIVs.relative.txt`, respectively).
 The absolute table contains the actual number of sequences returned for each sample.
-By contrast, the `DIVs.relative.txt` file details the number of sequences returned from each sample as a proportion of the total number of Symbiodiniaceae sequences (post-quality control, including MED) of that sample.
+By contrast, the `seqs.relative.txt` file details the number of sequences returned from each sample as a proportion of the total number of Symbiodiniaceae sequences (post-quality control, including MED) of that sample.
 
 The first column of the table is the database UID of the sample in question. The sample name is detailed, next followed by 11 quality control parameter results that are:
 * _raw_contigs_ - The number of reads after mothurs make.contigs command is run
