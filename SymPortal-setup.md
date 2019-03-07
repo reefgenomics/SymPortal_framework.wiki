@@ -104,7 +104,7 @@ To perform quality filtering SymPortal relies on the following core third party 
 * [mothur](https://www.mothur.org/) (version=1.39.5)
 * [BLAST+ executables](): blastn; makeblastdb (version 2.6.0+)
 
-__Additional dependencies__ (only required for UniFrac-based ordination analyses) 
+__Additional dependencies__ (optional; only required for UniFrac-based ordination analyses. NB. no additional dependencies are required for the BrayCurtis-based ordinations that are run by default) 
 * [SumTrees](https://www.dendropy.org/programs/sumtrees.html): sumtrees.py
 * [MAFFT](https://mafft.cbrc.jp/alignment/software/)
 * [PHYLIPNEW](http://emboss.sourceforge.net/) __(please see the note on installing PHYLIPNEW below)__
@@ -184,8 +184,16 @@ EMBOSS:6.6.0.0 PHYLIPNEW:3.69.650
 ```
 
 ##### Installing the PHYLIPNEW collection of commands
+__NB It is not necessary to install these packages unless you require ordinations to be run using the UniFrac method of calculating distances.__
 
-In order to be able to compute UniFrac-based distance matrices and PCoA ordinations between sample and ITS2 type profiles, respectively, some further packages are required. These packages are all contained in the PHYLIPNEW package which is part of the [EMBOSS](http://emboss.sourceforge.net/) project. The PHYLIPNEW tar.gz can be downloaded from [here](ftp://emboss.open-bio.org/pub/EMBOSS/). There is a bit of knack to getting the PHYLIPNEW packages installed on a system. I recommend reading the answer to this question: [Can you give an example of how to install an EMBASSY package](http://emboss.sourceforge.net/docs/faq.html).
+__Warning: The packages can be difficult to setup correctly.__
+
+
+In order to be able to compute UniFrac-based distance matrices and PCoA ordinations between sample and ITS2 type profiles, respectively, some further packages are required. 
+These packages are all contained in the PHYLIPNEW package which is part of the [EMBOSS](http://emboss.sourceforge.net/) project. 
+The PHYLIPNEW tar.gz can be downloaded from [here](ftp://emboss.open-bio.org/pub/EMBOSS/). 
+There is a bit of knack to getting the PHYLIPNEW packages installed on a system. 
+I recommend reading the answer to this question: [Can you give an example of how to install an EMBASSY package](http://emboss.sourceforge.net/docs/faq.html).
 
 #### 7. Checking your installation
 
@@ -194,7 +202,7 @@ Ensure that you are within the SymPortal_framework root directory and you have y
 ```console
 $ python3 -m tests.tests
 ```
-This will perform two loadings and one data analysis.
+This will perform a data loading and a data analysis followed by a cleanup.
 
 The end of the output should look similar to:
 ```console
