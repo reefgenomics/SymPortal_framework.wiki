@@ -67,7 +67,16 @@ $ ./main.py --load /path/to/example_data_location --name first_loading --num_pro
 Both the ```--no_figures``` and ```--no_ordinations``` flags may be passed simultaneously.
 
 ##### A note on running SymPortal with multiple processors
-SymPortal has been designed to take advantage of multi-processor environments and is parallelised wherever possible. However, the somewhat simple SQLite database that the local framework comes setup with by default (for sake of simplicity) has limited support for handling simultaneous requests to write. As such, whilst all of the SymPortal functions may be run with multiple processors, when using the default SQLite database, the chances of a 'timeout' failure or conflict will increase with the number of processors used. In general a small degree of parallelisation, e.g. ```--num_proc 3```, should be very unlikely to cause any issue. To robustly run SymPortal in a highly parallelised manner, the SQLite database should be upgraded to a server based PostgreSQL database.
+SymPortal has been designed to take advantage of multi-processor environments and is parallelised wherever possible.
+As of version 0.3.0 user should have no problems with instability when running across many cores whilst using the SQLite database.
+
+However, in versions previous to 0.3.0 user should take causion when loading and running analyses acorss multiple processors: 
+the somewhat simple SQLite database that the local framework comes setup with by default (for sake of simplicity) 
+has limited support for handling simultaneous requests to write. As such, whilst all of the SymPortal functions may be 
+run with multiple processors, when using the default SQLite database, the chances of a 'timeout' failure or conflict will 
+increase with the number of processors used. In general a small degree of parallelisation, e.g. ```--num_proc 3```, should be 
+very unlikely to cause any issue. To robustly run SymPortal in a highly parallelised manner, the SQLite database should 
+be upgraded to a server based PostgreSQL database.
 
 There are multiple online resources that can be used to aid in setting up the [Django framework](https://www.djangoproject.com/) (the framework underlying SymPortal's interaction with the database) to run with a PostgreSQL, rather than a SQLite, database: [here](https://www.digitalocean.com/community/tutorials/how-to-use-postgresql-with-your-django-application-on-ubuntu-14-04), [here](https://tutorial-extensions.djangogirls.org/en/optional_postgresql_installation/?q=) and [here](https://www.youtube.com/watch?v=Axh8rNKgvmk) for example.
 
@@ -96,7 +105,7 @@ Note that when running an analysis containing only one DataSet instance, an int 
 
 e.g.
 ```console
-$ ./main.py --analyse '1,2,5' --name second_analysis --num_proc 3
+$ ./main.py --analyse 1,2,5 --name second_analysis --num_proc 3
 ```
 
 Similar to running a DataSet loading, the ```--no_figures``` and ```--no_ordinations``` flags may be passed (no figure output; no ordination or similarity calculations).

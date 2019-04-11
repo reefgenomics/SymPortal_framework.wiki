@@ -217,3 +217,20 @@ Output directory deleted
 test data_analysis 1 deleted
 testing complete
 ```
+
+#### A.1. Running the django_tests in the pycharm debugger
+To be able to run the django_tests within the pycharm IDE you must use the manage.py
+manager.
+
+Open 'Edit Configurations'.
+
+Create a new configuration and give it an appropriate name.
+
+Set 'Script path' to manage.py.
+
+Set 'Parameters' to 'test tests.django_tests'
+
+Set cwd to '\[path_to_repo\]/SymPortal_framework'
+
+You should then be able to start it debugging from within the Pycharm IDE using the usual
+debug button.
