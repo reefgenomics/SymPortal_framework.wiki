@@ -41,7 +41,7 @@ You will not be contacted on this email, it will only be used to log your detail
 The SymPortal framework is written in the [Python 3](https://www.python.org/download/releases/3.0/) language.
 
 To run SymPortal you must have installed a Python 3.6 environment with all of the libraries 
-specified in [requirements.txt](https://github.com/didillysquat/SymPortal_framework/blob/master/requirements.txt).
+specified in [requirements.txt](https://github.com/didillysquat/SymPortal_framework/blob/master/requirements.txt) as well as numpy==1.16.2.
 
 To prevent problems with other programs and existing Python installations, we recommend starting with a fresh [Conda](https://conda.io) environment. 
 Whilst the full details of how to set up a Python environment on your machine are outside the scope of this document, 
@@ -59,6 +59,8 @@ $ conda activate symportal_python
 # then install the remaining packages
 (symportal_python)$ python3 -m pip install -r requirements.txt
 ```
+
+However, if on running the ```python3 -m pip install -r requirements.txt``` command you get a module not found error relating to numpy. You should first install numpy ```python3 -m pip install numpy==1.16.2``` before attempting to install from the requirements file again.
 
 Users should note that it is best to use pip to install the requirements (as shown above) rather than use ```conda install```
 
