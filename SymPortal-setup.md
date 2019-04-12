@@ -68,7 +68,7 @@ $ source activate symportal_python
 (symportal_python)$ python3 -m pip install -r requirements.txt
 ```
 
-Users should note that it is best to use PIP to install the requirements (as shown above) rather than use ```conda install```
+Users should note that it is best to use pip to install the requirements (as shown above) rather than use ```conda install```
 
 This is because some packages are not available from the anaconda repository e.g.:
 
