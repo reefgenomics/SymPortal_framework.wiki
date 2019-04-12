@@ -42,7 +42,51 @@ The SymPortal framework is written in the [Python 3](https://www.python.org/down
 
 To run SymPortal you must have installed a Python 3.6 environment with all of the libraries specified in [requirements.txt](https://github.com/didillysquat/SymPortal_framework/blob/master/requirements.txt).
 
-To prevent problems with other programs and existing Python installations, we recommend starting with a fresh [Conda](https://conda.io) environment. The details of how to set up a Python environment on your machine are outside the scope of this document, but [this page](https://conda.io/docs/user-guide/install/) is a good starting point.
+To prevent problems with other programs and existing Python installations, we recommend starting with a fresh [Conda](https://conda.io) environment. 
+Whilst the full details of how to set up a Python environment on your machine are outside the scope of this document, 
+once conda has been [installed](https://conda.io/docs/user-guide/install/) creating a new environment and installing package requirements should be as easy as:
+
+```console
+# create the env as a python 3.6 environment
+$ conda create -n symportal_python python=3.6
+# activate the environment (it can be deactivated with 'source deactivate')
+$ source activate symportal_python
+# install the python packages to the newly created environment.
+(symportal_python)$ python3 -m pip install -r requirements.txt
+```
+
+Users should note that it is best to use PIP to install the requirements (as shown above) rather than use ```conda install```
+
+This is because some packages are not available from the anaconda repository e.g.:
+
+
+```console
+(symportal_python)$ conda install --name sp_py_2 --file requirements.txt 
+Solving environment: failed
+
+PackagesNotFoundError: The following packages are not available from current channels:
+
+  - sklearn==0.0
+  - plumbum==1.6.6
+
+Current channels:
+
+  - https://repo.anaconda.com/pkgs/main/osx-64
+  - https://repo.anaconda.com/pkgs/main/noarch
+  - https://repo.anaconda.com/pkgs/free/osx-64
+  - https://repo.anaconda.com/pkgs/free/noarch
+  - https://repo.anaconda.com/pkgs/r/osx-64
+  - https://repo.anaconda.com/pkgs/r/noarch
+  - https://repo.anaconda.com/pkgs/pro/osx-64
+  - https://repo.anaconda.com/pkgs/pro/noarch
+
+To search for alternate channels that may provide the conda package you're
+looking for, navigate to
+
+    https://anaconda.org
+
+and use the search bar at the top of the page.
+```
 
 **WARNING:** modifying or replacing your system's Python installation can cause other programs to stop working. If you are unsure of what you are doing, please consult someone with more experience.
 
