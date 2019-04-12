@@ -40,14 +40,16 @@ You will not be contacted on this email, it will only be used to log your detail
 
 The SymPortal framework is written in the [Python 3](https://www.python.org/download/releases/3.0/) language.
 
-To run SymPortal you must have installed a Python 3.6 environment with all of the libraries specified in [requirements.txt](https://github.com/didillysquat/SymPortal_framework/blob/master/requirements.txt).
+To run SymPortal you must have installed a Python 3.6 environment with all of the libraries 
+specified in [requirements.txt](https://github.com/didillysquat/SymPortal_framework/blob/master/requirements.txt) 
+as well as the 'numpy' library.
 
 To prevent problems with other programs and existing Python installations, we recommend starting with a fresh [Conda](https://conda.io) environment. 
 Whilst the full details of how to set up a Python environment on your machine are outside the scope of this document, 
 once conda has been [installed](https://conda.io/docs/user-guide/install/) creating a new environment and installing package requirements should be fairly simple.
 
 However, due to the fact that the scikit-bio==0.5.2 requiement cannot be installed until numpy has been installed
-(see [here](https://github.com/moble/quaternion/issues/99) for more details (annoying, I know!)). As such, please
+(see [here](https://github.com/moble/quaternion/issues/99) for more details (annoying, I know!)) the user should
 install numpy (as shown below) before using the requirements.txt file to install the rest of the dependencies (again, see below).
 
 The following series of commands should work:
