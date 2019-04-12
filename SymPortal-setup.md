@@ -60,7 +60,7 @@ $ conda activate symportal_python
 (symportal_python)$ python3 -m pip install -r requirements.txt
 ```
 
-However, if on running the ```python3 -m pip install -r requirements.txt``` command you get a module not found error relating to numpy. You should first install numpy ```python3 -m pip install numpy==1.16.2``` before attempting to install from the requirements file again.
+However, if on running the ```python3 -m pip install -r requirements.txt``` command you get a module not found error relating to numpy, you should first install numpy ```python3 -m pip install numpy==1.16.2``` before attempting to install from the requirements file again.
 
 Users should note that it is best to use pip to install the requirements (as shown above) rather than use ```conda install```
 
