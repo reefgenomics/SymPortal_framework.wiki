@@ -95,12 +95,6 @@ and use the search bar at the top of the page.
 
 **WARNING:** modifying or replacing your system's Python installation can cause other programs to stop working. If you are unsure of what you are doing, please consult someone with more experience.
 
-To install the libraries SymPortal depends on, from within your Python environment you can type:
-
-```console
-(sp_venv)$ pip install -r requirements.txt
-```
-
 
 #### 4. Creating the database
 
