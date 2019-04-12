@@ -48,21 +48,14 @@ To prevent problems with other programs and existing Python installations, we re
 Whilst the full details of how to set up a Python environment on your machine are outside the scope of this document, 
 once conda has been [installed](https://conda.io/docs/user-guide/install/) creating a new environment and installing package requirements should be fairly simple.
 
-However, due to the fact that the scikit-bio==0.5.2 requiement cannot be installed until numpy has been installed
-(see [here](https://github.com/moble/quaternion/issues/99) for more details (annoying, I know!)) the user should
-install numpy (as shown below) before using the requirements.txt file to install the rest of the dependencies (again, see below).
-
 The following series of commands should work:
 
 ```console
 # create the env as a python 3.6 environment
 $ conda create -n symportal_python python=3.6
 
-# activate the environment (it can be deactivated with 'source deactivate')
-$ source activate symportal_python
-
-# first install numpy
-(symportal_python)$ python3 -m pip install numpy==1.16.2 
+# activate the environment (it can be deactivated with 'conda deactivate')
+$ conda activate symportal_python
 
 # then install the remaining packages
 (symportal_python)$ python3 -m pip install -r requirements.txt
