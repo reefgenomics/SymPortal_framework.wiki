@@ -41,8 +41,7 @@ You will not be contacted on this email, it will only be used to log your detail
 The SymPortal framework is written in the [Python 3](https://www.python.org/download/releases/3.0/) language.
 
 To run SymPortal you must have installed a Python 3.6 environment with all of the libraries 
-specified in [requirements.txt](https://github.com/didillysquat/SymPortal_framework/blob/master/requirements.txt) 
-as well as the 'numpy==1.16.2' library.
+specified in [requirements.txt](https://github.com/didillysquat/SymPortal_framework/blob/master/requirements.txt).
 
 To prevent problems with other programs and existing Python installations, we recommend starting with a fresh [Conda](https://conda.io) environment. 
 Whilst the full details of how to set up a Python environment on your machine are outside the scope of this document, 
