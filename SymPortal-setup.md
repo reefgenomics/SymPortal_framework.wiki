@@ -62,6 +62,8 @@ $ conda activate symportal_python
 
 However, if on running the ```python3 -m pip install -r requirements.txt``` command you get a module not found error relating to numpy, you should first install numpy ```python3 -m pip install numpy==1.16.2``` before attempting to install from the requirements file again.
 
+This numpy issue is annoying but there is nothing I can do to fix it and the scikit developers haven't fixed it despite frustration of users over several years: [see](https://github.com/scikit-learn/scikit-learn/issues/4164).
+
 Users should note that it is best to use pip to install the requirements (as shown above) rather than use ```conda install```
 
 This is because some packages are not available from the anaconda repository e.g.:
