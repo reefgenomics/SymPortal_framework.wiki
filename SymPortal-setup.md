@@ -49,8 +49,10 @@ once conda has been [installed](https://conda.io/docs/user-guide/install/) creat
 ```console
 # create the env as a python 3.6 environment
 $ conda create -n symportal_python python=3.6
+
 # activate the environment (it can be deactivated with 'source deactivate')
 $ source activate symportal_python
+
 # install the python packages to the newly created environment.
 (symportal_python)$ python3 -m pip install -r requirements.txt
 ```
