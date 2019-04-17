@@ -63,8 +63,10 @@ $ ./main.py --load /path/to/example_data_location --name first_loading --num_pro
 ```
 The ```--data_sheet``` flag may also be applied for loadings (recommended). 
 By applying this flag and passing the full path to a data_sheet meta information may be associated to the **DataSetSample** objects held in the SymPortal database. 
-Currently the meta information that associated to a **DataSetSample** is limited to the pre-labelled column headers 
+Currently the meta information that is associated to a **DataSetSample** is limited to the pre-labelled column headers 
 provided in the [blank submission sheet](https://drive.google.com/file/d/1uBTm1oVtE-AiyTndBHCrtxfzmBOVQBvh/view?usp=sharing). 
+However, users may populate the submission sheet with additional information in the columns to the right of the 
+pre-labelled headers with no detriment to the loading.
 For the purposes of the Smith et al example submission here a pre-populated datasheet has been provided in the [google drive folder](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing) containing the data.
 When running your own submission use the [blank submission sheet](https://drive.google.com/file/d/1uBTm1oVtE-AiyTndBHCrtxfzmBOVQBvh/view?usp=sharing).
 To run the data loading with the provided submission sheet in this example:
