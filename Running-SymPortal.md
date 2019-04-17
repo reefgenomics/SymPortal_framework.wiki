@@ -69,6 +69,7 @@ However, users may populate the data sheet with additional information in the co
 pre-labelled headers with no detriment to the loading.
 For the purposes of the Smith et al example submission here a pre-populated data sheet has been provided in the [google drive folder](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing) containing the data.
 When running your own submission use the [blank data sheet](https://drive.google.com/file/d/1uBTm1oVtE-AiyTndBHCrtxfzmBOVQBvh/view?usp=sharing).
+
 To run the data loading with the provided data sheet in this example:
 ```console
 $ ./main.py --load /path/to/example_data_location --name first_loading --num_proc 3 --data_sheet /path/to/example_data_location/smith_et_al_meta_input.xlxs
