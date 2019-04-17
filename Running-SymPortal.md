@@ -61,7 +61,13 @@ By default the loading will be completed using one process however multiple proc
 ```console
 $ ./main.py --load /path/to/example_data_location --name first_loading --num_proc 3
 ```
-The ```--data_sheet``` flag may also be applied for loadings (recommended). By applying this flag and passing the full path to a data_sheet (see the smith_et_al_meta_data_input file in the [example dataset google drive folder](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing) for a template) meta information may be associated to the **DataSetSample** objects held in the SymPortal database.
+The ```--data_sheet``` flag may also be applied for loadings (recommended). 
+By applying this flag and passing the full path to a data_sheet meta information may be associated to the **DataSetSample** objects held in the SymPortal database. 
+Currently the meta information that associated to a **DataSetSample** is limited to the pre-labelled column headers 
+provided in the [blank submission sheet](https://drive.google.com/file/d/1uBTm1oVtE-AiyTndBHCrtxfzmBOVQBvh/view?usp=sharing). 
+For the purposes of the Smith et al example submission here a pre-populated datasheet has been provided in the [google drive folder](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing) containing the data.
+When running your own submission use the [blank submission sheet](https://drive.google.com/file/d/1uBTm1oVtE-AiyTndBHCrtxfzmBOVQBvh/view?usp=sharing).
+To run the data loading with the provided submission sheet in this example:
 ```console
 $ ./main.py --load /path/to/example_data_location --name first_loading --num_proc 3 --data_sheet /path/to/example_data_location/smith_et_al_meta_input.xlxs
 ```
@@ -79,9 +85,9 @@ Both the ```--no_figures``` and ```--no_ordinations``` flags may be passed simul
 
 ##### A note on running SymPortal with multiple processors
 SymPortal has been designed to take advantage of multi-processor environments and is parallelised wherever possible.
-As of version 0.3.0 user should have no problems with instability when running across many cores whilst using the SQLite database.
+As of version 0.3.0 users should have no problems with instability when running across many cores whilst using the SQLite database.
 
-However, in versions previous to 0.3.0 user should take causion when loading and running analyses acorss multiple processors: 
+However, in versions previous to 0.3.0 user should have caution when loading and running analyses across multiple processors: 
 the somewhat simple SQLite database that the local framework comes setup with by default (for sake of simplicity) 
 has limited support for handling simultaneous requests to write. As such, whilst all of the SymPortal functions may be 
 run with multiple processors, when using the default SQLite database, the chances of a 'timeout' failure or conflict will 
@@ -89,7 +95,9 @@ increase with the number of processors used. In general a small degree of parall
 very unlikely to cause any issue. To robustly run SymPortal in a highly parallelised manner, the SQLite database should 
 be upgraded to a server based PostgreSQL database.
 
-There are multiple online resources that can be used to aid in setting up the [Django framework](https://www.djangoproject.com/) (the framework underlying SymPortal's interaction with the database) to run with a PostgreSQL, rather than a SQLite, database: [here](https://www.digitalocean.com/community/tutorials/how-to-use-postgresql-with-your-django-application-on-ubuntu-14-04), [here](https://tutorial-extensions.djangogirls.org/en/optional_postgresql_installation/?q=) and [here](https://www.youtube.com/watch?v=Axh8rNKgvmk) for example.
+There are multiple online resources that can be used to aid in setting up the [Django framework](https://www.djangoproject.com/) 
+(the framework underlying SymPortal's interaction with the database) to run with a PostgreSQL, rather than a SQLite, 
+database: [here](https://www.digitalocean.com/community/tutorials/how-to-use-postgresql-with-your-django-application-on-ubuntu-14-04), [here](https://tutorial-extensions.djangogirls.org/en/optional_postgresql_installation/?q=) and [here](https://www.youtube.com/watch?v=Axh8rNKgvmk) for example.
 
 #### Checking DataSet loadings
 The ID, name and time stamp of the loaded DataSet instances can be output by running the following command:
@@ -104,7 +112,12 @@ The ```--debug``` flag can be passed when loading data. When this flag is passed
 ***
 
 ### Running an analysis
-Running a SymPortal analysis will programmatically search for recurring sets of ITS2 sequences in the **DataSetSample**s of the **DataSet** objects submitted to the analysis. The output of an analysis is a count table of predicted ITS2 type profiles (representative of putative taxa). By default a graphical representation of this count table, as well as the sequences found in the samples, is output. Clade separated, between ITS2 type profile pairwise similarity distance matrices are also output (BrayCurtis-based by default). As are the coordinates of the PCoA run on each of these matrices.
+Running a SymPortal analysis will programmatically search for recurring sets of ITS2 sequences in 
+the **DataSetSample**s of the **DataSet** objects submitted to the analysis. The output of an analysis is a count 
+table of predicted ITS2 type profiles (representative of putative taxa). By default a graphical representation of 
+this count table, as well as the sequences found in the samples, is output. Clade separated, between ITS2 type profile 
+pairwise similarity distance matrices are also output (BrayCurtis-based by default). As are the coordinates of the PCoA 
+run on each of these matrices.
 
 To run an analysis on one of the DataSet instances that have been loaded into the database:
 ```console
