@@ -6,7 +6,8 @@ It will also cover some lower level functionality including:
 * **[Data output - independent of loading or analysis](https://github.com/SymPortal/SymPortal_framework/wiki/Running-SymPortal#data-output---independent-of-loading-or-analysis)**
 * **[Generating within clade, pairwise UniFrac distances and PCoA](https://github.com/SymPortal/SymPortal_framework/wiki/Running-SymPortal#generating-within-clade-pairwise-unifrac-distances-and-pcoa)**
 
-This guide assumes you already have [SymPortal setup](https://github.com/SymPortal/SymPortal_framework/wiki/SymPortal-setup) and uses the same example dataset that is used in the [SymPortal manuscript] (coming soon). This dataset can be downloaded from [here](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing).
+This guide assumes you already have [SymPortal setup](https://github.com/SymPortal/SymPortal_framework/wiki/SymPortal-setup) 
+and uses the same example dataset that is used in the [SymPortal manuscript](https://onlinelibrary.wiley.com/doi/abs/10.1111/1755-0998.13004). This dataset can be downloaded from [here](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing).
 
 If you have set up SymPortal correctly, you should be able to run the test.py module successfully.
 Ensure that you are within the SymPortal_framework root directory and you have your virtual environment activated (if you are using one).
@@ -32,15 +33,25 @@ testing complete
 ***
 
 #### i. Download data
-Download the dataset from [here](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing). Note the directory in which the dataset is saved. This will be used as an input in the following steps.
+Download the dataset from [here](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing). 
+Note the directory in which the dataset is saved. 
+This will be used as an input in the following steps.
 
 
 ***
 
 ### Loading data
 The first step of analysing any dataset is to load it into the SymPortal framework's database. 
-In this step, SymPortal will perform all quality control filtering of the sequence data and convert the raw sequence data into database objects such as **DataSet**, **DataSetSample**, **CladeCollection**, **DataSetSampleSequence** and **ReferenceSequence**.
-For more information on the database objects and how to query the database, please see the [Querying the SymPortal database page](https://github.com/didillysquat/SymPortal_framework/wiki/Querying-the-SymPortal-database). As part of a DataSet loading, SymPortal will output a count table of the ITS2 sequences returned from each of the **DataSetSample**s in the **DataSet**. A plot visualizing this count table will also be produced.  In addition, SymPortal will generate clade separated, between sample pairwise distance matrices (BrayCurtis-based by default). By default SymPortal will also run a principal coordinate analysis (PCoA) on these distance matrices and return the coordinates of the principal components for each **DataSetSample**.
+In this step, SymPortal will perform all quality control filtering of the sequence data and convert the raw 
+sequence data into database objects such as **DataSet**, **DataSetSample**, **CladeCollection**, 
+**DataSetSampleSequence** and **ReferenceSequence**.
+For more information on the database objects and how to query the database, please see 
+the [Querying the SymPortal database page](https://github.com/didillysquat/SymPortal_framework/wiki/Querying-the-SymPortal-database). 
+As part of a DataSet loading, SymPortal will output a count table of the ITS2 sequences returned from each 
+of the **DataSetSample**s in the **DataSet**. A plot visualizing this count table will also be produced. 
+In addition, SymPortal will generate clade separated, between sample pairwise distance matrices 
+(BrayCurtis-based by default). By default SymPortal will also run a principal coordinate analysis 
+(PCoA) on these distance matrices and return the coordinates of the principal components for each **DataSetSample**.
 
 To load a dataset to the database:
 ```console
