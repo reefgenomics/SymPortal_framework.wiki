@@ -90,7 +90,7 @@ Both the ```--no_figures``` and ```--no_ordinations``` flags may be passed simul
 SymPortal has been designed to take advantage of multi-processor environments and is parallelised wherever possible.
 As of version 0.3.0 users should have no problems with instability when running across many cores whilst using the SQLite database.
 
-However, in versions previous to 0.3.0 user should have caution when loading and running analyses across multiple processors: 
+However, in versions previous to 0.3.0 users should have caution when loading and running analyses across multiple processors: 
 the somewhat simple SQLite database that the local framework comes setup with by default (for sake of simplicity) 
 has limited support for handling simultaneous requests to write. As such, whilst all of the SymPortal functions may be 
 run with multiple processors, when using the default SQLite database, the chances of a 'timeout' failure or conflict will 
@@ -205,28 +205,39 @@ $ ./main.py --print_output_types_sample_set 1221,1222,1223,1224,6748,4789, --dat
 ***
 
 ### Generating within clade, pairwise distances and PCoA
-Pairwise distances and Principal Coordinate Analyses may be generated as either between sample or between ITS2 type profile. Distance matrices may be generated either by a BrayCurtis- or UniFrac-based methodology. The BrayCurtis method is faster and requires no additional dependencies. However, it can perform less optimally than the UniFrac method when comparing very closely related ITS2 sequence profiles. The UniFrac methodology requires more time to compute and additional dependencies. Please see [this](https://github.com/SymPortal/SymPortal_framework/wiki/SymPortal-setup#6-third-party-dependencies) section in the wiki regarding additional dependencies.
+Pairwise distances and Principal Coordinate Analyses may be generated as either between sample or between ITS2 type profile.
+Distance matrices may be generated either by a BrayCurtis- or UniFrac-based methodology.
+The BrayCurtis method is faster and requires no additional dependencies.
+BrayCurtis, due to its lack of thrid party program requirements, is run as default.
+However, BrayCurtis can perform less optimally than the UniFrac method when comparing very closely related ITS2 sequence profiles.
+The UniFrac methodology requires more time to compute and additional dependencies.
+Please see [this](https://github.com/SymPortal/SymPortal_framework/wiki/SymPortal-setup#6-third-party-dependencies) section in the wiki regarding additional dependencies.
+To use a UniFrac based methodology rather than the default BrayCurtis methodology pass `--distance_method unifrac`.
 
-##### Between samples
-```console
-$ ./main.py --between_sample_distances 5 --bootstrap 100 --num_proc 3
-/SymPortal_framework/outputs/ordination/5/between_samples/mothur/C/2018-12-10_07-25-34.420342.PCoA_coords.csv
-/SymPortal_framework/outputs/ordination/5/between_samples/mothur/C/2018-12-10_07-25-34.420342.consensus_tree_sumtrees.newick.dist
-```
-To use a UniFrac based methodology rather than the default BrayCurtis methodology pass ```--distance_method unifrac```.
+N.B. when calculating between ITS2 type profile distances, the `--data_analysis_id` must always be provided with the UID of the data analysis the ITS2 type profiles were predicted from being supplied (see examples below).
 
-##### Between ITS2 type profiles
-```console 
-$ ./main.py --between_type_distances 5 --data_analysis_id 2 --bootstrap 100 --num_proc 3
-Output files:
-/SymPortal_framework/outputs/ordination/5/between_profiles/mothur/C/2018-12-10_07-25-34.420342.PCoA_coords.csv
-/SymPortal_framework/outputs/ordination/5/between_profiles/mothur/C/2018-12-10_07-25-34.420342.consensus_tree_sumtrees.newick.dist
-```
-##### Generating distances for subset of samples
-Additionally, it is sometimes useful to compare a set of samples that are a subset of one or multiple DataSet object(s). The ```--between_sample_distances_sample_set``` takes a comma separated list of DataSetSample object IDs as its input and will compute distances and perform PCoAs for only these samples. As always, distances are BrayCurtis-based by default, but the UniFrac method may be used instead by passing ```--distance_method unifrac```.
-```console
-$ ./main.py --between_sample_distances_sample_set 234,235,236,237,238,239,240,243 --num_proc 3 --distance_method unifrac
-Output files:
-/SymPortal_framework/outputs/ordination/5/between_samples/mothur/C/2018-12-10_07-25-34.420342.PCoA_coords.csv
-/SymPortal_framework/outputs/ordination/5/between_samples/mothur/C/2018-12-10_07-25-34.420342.consensus_tree_sumtrees.newick.dist
-```
+Distances may be generated using three different input methods:
+
+##### 1. Single or multiple DataSet UIDs may be provided as the argument to either `--between_sample_distances` or `--between_type_distances`.
+e.g.:
+
+To calculate between sample distances from all sample in the DataSet with UID 5: `$ ./main.py --between_sample_distances 5 --num_proc 3`
+
+or
+
+To calculate between ITS2 type profile distances for all ITS2 type profiles predicted from the DataAnalysis with UID 2, only outputting for samples that were in the DataSet with UID 5: `$ ./main.py --between_type_distances 5 --data_analysis_id 2` (note that the DataSets to be output must have been run in the DataAnalysis).
+
+##### 2. Multiple DataSetSample UIDs may be provided as the argument to either `--between_sample_distances_sample_set` or `--between_type_distances_sample_set`.
+e.g.:
+
+To calculate between sample distances from DataSetSample objects with the UIDs 6, 7, 8 and 23: `$ ./main.py --between_sample_distances_sample_set 6,7,8,23`
+
+This option allows for the calculation of distances between samples that may be a subset of one or multile DataSet(s).
+
+or
+
+To caclulate between ITS2 type profile distances for all ITS2 type profiles predicted for the DataSetSample objects with UIDs 6, 7, 8 and 23, as predicted from the DataAnalysis with the UID 2: `$ ./main.py --between_type_distances_sample_set 6,7,8,23 --data_analysis_id 2` (note that the DataSetSamples to be output must have been run in the DataAnalysis).
+
+##### 3. For between ITS2 type profile distances only, UIDs of CladeCollectionType objects may be provided to the `--between_type_distances_cct_set` argument
+A CladeCollectionType object represents the junction between a CladeCollection object (a grouping of sequences from the same clade all from a single sample) and an AnalysisType object (proxy for an ITS2 type profile) that has been predicted from the sequences in question.
+Calculating distances between specific CladeCollectionType objects therefore represents calculating distances between specific instances of ITS2 type profiles that were predicted. E.g. `$ ./main.py --between_type_distances_cct_set 34,35,36,37 --data_analysis_id 2`.

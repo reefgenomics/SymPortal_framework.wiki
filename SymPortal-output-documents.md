@@ -20,17 +20,25 @@ The following documents may be output from SymPortal either as part of a dataset
 
 [**Further information**](#further-information)
 * .fasta file providing sequence information for the sequences output (`...seqs.fasta`)
-* pre-MED sequence abundance information
 
 ### Count tables
 #### Sequence count tables
-These tables contain information relating to which ITS2 sequences were found in each of the dataset's samples.
-Quality control information is also provided within these tables.
-They are tab delimited tables generated from exactly the same information but given in terms of absolute and relative counts (denoted as `DIVs.absolute.txt` and `DIVs.relative.txt`, respectively).
+These tables contain information relating to which Symbiodiniaceae ITS2 sequences were found in each of the dataset's samples.
+They are ouput at two stages of analysis:
+1. After sequence quality control has been completed but before minimum entropy decomposition (MED) has been undertaken (found in the pre-MED directory).
+2. After sequence quality control has been completed and after MED has been undertaken (found in the post-MED directory).
+
+For both the pre-MED and post-MED tab delimited tables the same count information is given in terms of absolute and relative counts (denoted as `DIVs.absolute.txt` and `DIVs.relative.txt`, respectively).
 The absolute table contains the actual number of sequences returned for each sample.
 By contrast, the `seqs.relative.txt` file details the number of sequences returned from each sample as a proportion of the total number of Symbiodiniaceae sequences (post-quality control, including MED) of that sample.
 
-The first column of the table is the database UID of the sample in question. The sample name is detailed, next followed by 11 quality control parameter results that are:
+Quality control information is grouped in with the post-MED count tables. There are 3 sorts of post-MED count table:
+
+1. `abund_and_meta` containing a combination of the abundance info and the meta info and quality control info for the samples
+2. `meta_only` containing only the meta info and quality control info for the samples
+3. `abund_only` containing only the abundance info
+
+For the tables that contain meta info first column of the table is the database UID of the sample in question. The sample name is detailed, next followed by 11 quality control parameter results that are:
 * _raw_contigs_ - The number of reads after mothurs make.contigs command is run
 * _post_qc_absolute_seqs_ - The absolute number of reads remaining after basic mothur-based quality control has been completed (not including size discrimination)
 * _post_qc_unique_seqs_ - The unique (distinct) number of reads remaining after basic mothur-based quality control has been completed (not including size discrimination). I.e. the number of lines in the the mothur generated .names file.
@@ -45,9 +53,17 @@ The first column of the table is the database UID of the sample in question. The
 
 Following the QC reporting columns, the number of sequences that did not have a name associated with them are summated, split by clade.
 
-Finally, the sequences found in samples are listed sorted firstly by clade and then by abundance within the samples output. Samples that do not have a name are designated by their database uid followed by an '_' followed by the clade of the sequence. e.g. 70735_A refers to a sequence from clade A that has a uid of 70735 in the SymPortal database that the sample was loaded to.
+Then, the meta info for the samples is reported (as submitted using the data_sheet).
+
+Finally, the sequences found in samples are listed sorted firstly by clade and then by abundance within the samples output. Samples that do not have a name are designated by their database UID followed by an '_' followed by the clade of the sequence. e.g. 70735_A refers to a sequence from clade A that has a uid of 70735 in the SymPortal database that the sample was loaded to.
 
 #### ITS2 type profile count tables
+These tables, similar to the sequence count tables are also provided in both absolute and relative terms.
+
+The tables are also split into: `abund_and_meta`, `meta_only` and `abund_only`.
+
+In the `abund_and_meta`:
+
 These tables contain information relating to which ITS2 type profiles were found in each of the dataset's samples. 
 It is organised with ITS2 type profiles horizontally and samples vertically. For each ITS2 type profile the following attributes are listed:
 * _ITS2 type profile UID_ - The uid of the ITS2 type profile object in the SymPortal database that created the output
@@ -63,8 +79,8 @@ In the second column the sample name.
 
 At the bottom of the table is the accession number (if available) or SymPortal database uid for each of the sequences used to define the type is given. 
 The average abundance of each of the sequence, as well as the standard deviation is also given. 
-The references relating to the associated Symbiodiniaceae species is listed. 
-Finally, meta information relating to the analysis is detailed.
+
+The references relating to the associated Symbiodiniaceae species is listed in the `additional_info.txt` file as is the meta information relating to the analysis.
 
 ### Stacked bar plots
 The plots for both the sequences and ITS2 type profiles are designed to give a quick overview of the results. 
@@ -85,6 +101,3 @@ All outputs related to ordination information are clade separated given that seq
 ### Further information
 #### sequence nucleotide information
 a `.fasta` file is output that details the nucleotide sequences for each of the output sequences.
-
-#### pre-MED sequence information
-Some researchers may wish to work with sequence information prior to undergoing MED. As such, a pair of `.names` and `.fasta` that contain the sequence information prior to undergoing MED analysis are provided for each sample (these files can be found in the directory that held the original sequence information when performing analyses on a local SymPortal instance. These sequencing files will be provided to researchers who are running their analysis remotely by request).

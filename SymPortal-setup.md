@@ -151,10 +151,15 @@ To perform quality filtering SymPortal relies on the following core third party 
 * [mothur](https://www.mothur.org/) (version=1.39.5)
 * [BLAST+ executables](): blastn; makeblastdb (version 2.6.0+)
 
+**WARNING:** Running a more different version of mothur may cause problems due to difference between output formats of the different versions!
+
+**NB** Alghough SymPortal does rely on modules from the Oligotyping library for perfomring minimum entropy decomposition, 
+these are provided as part of the repository and have been ported to work with python3 rather than the native python2.
+Therefore it is not necessary to install any packaged relating to Oligotyping for minimum entropy decomposition.
+
 __Additional dependencies__ (optional; only required for UniFrac-based ordination analyses. NB. no additional dependencies are required for the BrayCurtis-based ordinations that are run by default) 
-* [SumTrees](https://www.dendropy.org/programs/sumtrees.html): sumtrees.py
+* [iqree](https://http://www.iqtree.org/)
 * [MAFFT](https://mafft.cbrc.jp/alignment/software/)
-* [PHYLIPNEW](http://emboss.sourceforge.net/) __(please see the note on installing PHYLIPNEW below)__
 
 __Testing dependencies__
 
@@ -164,12 +169,6 @@ To test whether these executables are found in your path you can use the _which_
 $ which mothur
 /usr/bin/mothur
 
-$ which o-pad-with-gaps
-/home/user/anaconda2/bin/o-pad-with-gaps
-
-$ which sumtrees.py
-/home/user/miniconda3/bin/sumtrees.py
-
 $ which blastn
 /home/user/ncbi-blast-2.6.0+/bin/blastn
 
@@ -178,6 +177,9 @@ $ which makeblastdb
 
 $ which mafft
 /home/user/mafft/bin/mafft
+
+$ which iqtree
+/home/user/phylogenetic_software/miniconda3/bin/iqtree
 ```
 If the executable is installed and found in your PATH, the path to the executable will be returned.
 
@@ -186,34 +188,6 @@ Please also ensure that the programs are working correctly. You should see outpu
 $ mothur -v
 Mothur version=1.39.5
 Release Date=3/20/2017
-
-$ sumtrees.py --version
-/==========================================================================\
-|                                 SumTrees                                 |
-|                     Phylogenetic Tree Summarization                      |
-|                              Version 4.4.0                               |
-|                   By Jeet Sukumaran and Mark T. Holder                   |
-|                          Using: DendroPy 4.4.0                           |
-+--------------------------------------------------------------------------+
-|                                 Citation                                 |
-|                                 ~~~~~~~~                                 |
-| If any stage of your work or analyses relies on code or programs from    |
-| this library, either directly or indirectly (e.g., through usage of your |
-| own or third-party programs, pipelines, or toolkits which use, rely on,  |
-| incorporate, or are otherwise primarily derivative of code/programs in   |
-| this library), please cite:                                              |
-|                                                                          |
-|   Sukumaran, J and MT Holder. 2010. DendroPy: a Python library for       |
-|     phylogenetic computing. Bioinformatics 26: 1569-1571.                |
-|                                                                          |
-|   Sukumaran, J and MT Holder. SumTrees: Phylogenetic Tree Summarization. |
-|     4.4.0. Available at https://github.com/jeetsukumaran/DendroPy.       |
-|                                                                          |
-| Note that, in the interests of scientific reproducibility, you should    |
-| describe in the text of your publications not only the specific          |
-| version of the SumTrees program, but also the DendroPy library used in   |
-| your analysis. For your information, you are running DendroPy 4.4.0.     |
-\==========================================================================/
 
 $ blastn -version
 blastn: 2.2.31+
@@ -225,22 +199,7 @@ Package: blast 2.2.31, build Jan  7 2016 23:17:17
 
 $ mafft --version
 v7.402 (2018/May/23)
-
-$ fseqboot -version
-EMBOSS:6.6.0.0 PHYLIPNEW:3.69.650
 ```
-
-##### Installing the PHYLIPNEW collection of commands
-__NB It is not necessary to install these packages unless you require ordinations to be run using the UniFrac method of calculating distances.__
-
-__Warning: The packages can be difficult to setup correctly.__
-
-
-In order to be able to compute UniFrac-based distance matrices and PCoA ordinations between sample and ITS2 type profiles, respectively, some further packages are required. 
-These packages are all contained in the PHYLIPNEW package which is part of the [EMBOSS](http://emboss.sourceforge.net/) project. 
-The PHYLIPNEW tar.gz can be downloaded from [here](ftp://emboss.open-bio.org/pub/EMBOSS/). 
-There is a bit of knack to getting the PHYLIPNEW packages installed on a system. 
-I recommend reading the answer to this question: [Can you give an example of how to install an EMBASSY package](http://emboss.sourceforge.net/docs/faq.html).
 
 #### 7. Checking your installation
 
@@ -265,7 +224,7 @@ test data_analysis 1 deleted
 testing complete
 ```
 
-#### A.1. Running the django_tests in the pycharm debugger
+#### A.1. Running the django_tests in the pycharm debugger (if you don't know what this is, ignore it)
 To be able to run the django_tests within the pycharm IDE you must use the manage.py
 manager.
 
