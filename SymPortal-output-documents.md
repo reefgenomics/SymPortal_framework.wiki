@@ -28,9 +28,9 @@ They are ouput at two stages of analysis:
 1. After sequence quality control has been completed but before minimum entropy decomposition (MED) has been undertaken (found in the pre-MED directory).
 2. After sequence quality control has been completed and after MED has been undertaken (found in the post-MED directory).
 
-For both the pre-MED and post-MED tab delimited tables the same count information is given in terms of absolute and relative counts (denoted as `DIVs.absolute.txt` and `DIVs.relative.txt`, respectively).
+For both the pre-MED and post-MED tab delimited tables the same count information is given in terms of absolute and relative counts (denoted as `seqs.absolute.txt` and `seqs.relative.txt`, respectively).
 The absolute table contains the actual number of sequences returned for each sample.
-By contrast, the `seqs.relative.txt` file details the number of sequences returned from each sample as a proportion of the total number of Symbiodiniaceae sequences (post-quality control, including MED) of that sample.
+By contrast, the `seqs.relative.txt` file details the number of sequences returned from each sample as a proportion of the total number of Symbiodiniaceae sequences of that sample.
 
 Quality control information is grouped in with the post-MED count tables. There are 3 sorts of post-MED count table:
 
@@ -38,7 +38,7 @@ Quality control information is grouped in with the post-MED count tables. There 
 2. `meta_only` containing only the meta info and quality control info for the samples
 3. `abund_only` containing only the abundance info
 
-For the tables that contain meta info first column of the table is the database UID of the sample in question. The sample name is detailed, next followed by 11 quality control parameter results that are:
+For the tables that contain meta info, the first column of the table is the database UID of the sample in question. The sample name is detailed, next followed by 11 quality control parameter results that are:
 * _raw_contigs_ - The number of reads after mothurs make.contigs command is run
 * _post_qc_absolute_seqs_ - The absolute number of reads remaining after basic mothur-based quality control has been completed (not including size discrimination)
 * _post_qc_unique_seqs_ - The unique (distinct) number of reads remaining after basic mothur-based quality control has been completed (not including size discrimination). I.e. the number of lines in the the mothur generated .names file.
