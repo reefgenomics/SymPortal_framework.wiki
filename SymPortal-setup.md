@@ -158,7 +158,7 @@ these are provided as part of the repository and have been ported to work with p
 Therefore it is not necessary to install any packaged relating to Oligotyping for minimum entropy decomposition.
 
 __Additional dependencies__ (optional; only required for UniFrac-based ordination analyses. NB. no additional dependencies are required for the BrayCurtis-based ordinations that are run by default) 
-* [iqree](https://http://www.iqtree.org/)
+* [iqree](https://www.iqtree.org/)
 * [MAFFT](https://mafft.cbrc.jp/alignment/software/)
 
 __Testing dependencies__
