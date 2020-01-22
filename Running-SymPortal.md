@@ -57,7 +57,7 @@ To load a dataset to the database:
 ```console
 $ ./main.py --load /path/to/example_data_location --name first_loading
 ```
-In this very simple example, a directory is provided as the argument for --load.
+In this very simple example, a directory is provided as the argument for `--load`.
 All files in this directory will be parsed by SymPortal, and suitable files 
 (i.e. `.fq`, `.fastq`, `.fq.gz` and `.fastq.gz`) will be used as input.
 SymPortal will attempt to deduce sample names automatically from the files.
