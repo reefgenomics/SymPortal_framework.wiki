@@ -64,19 +64,19 @@ SymPortal will attempt to deduce sample names automatically from the files.
 If it is unsuccessful in doing so, an error will be raised.
 
 By default the loading will be completed using one process however 
-multiple processors may be utilised using the --num_proc argument.
+multiple processors may be utilised using the `--num_proc` argument.
 ```console
 $ ./main.py --load /path/to/example_data_location --name first_loading --num_proc 3
 ```
 The ```--data_sheet``` flag may also be applied for loadings.
-This is recommended.
+**This is recommended**.
 By applying this flag, and passing the full path to a data sheet, meta information may be associated 
-to the **DataSetSample** objectsthat will be generated as part of the data loading.
+to the **DataSetSample** objects that will be generated as part of the data loading.
 Currently the meta information that is associated to a **DataSetSample** is limited to the pre-labelled column headers 
 provided in the [blank data sheet](https://drive.google.com/file/d/1TNVreqCdqkoFNtCXVtmg8BgxWa4fclEY/view?usp=sharing). 
 However, users may populate the data sheet with additional information in the columns to the right of the 
 pre-labelled headers with no detriment to the loading.
-For the purposes of the Smith et al example submission here a pre-populated 
+For the purposes of the Smith et al example submission used here, a pre-populated 
 data sheet has been provided in the 
 [google drive folder](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing) 
 containing the data.
