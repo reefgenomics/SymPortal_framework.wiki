@@ -57,25 +57,50 @@ To load a dataset to the database:
 ```console
 $ ./main.py --load /path/to/example_data_location --name first_loading
 ```
-By default the loading will be completed using one process however multiple processors may be utilised using the --num_proc argument.
+In this very simple example, a directory is provided as the argument for --load.
+All files in this directory will be parsed by SymPortal, and suitable files 
+(i.e. `.fq`, `.fastq`, `.fq.gz` and `.fastq.gz`) will be used as input.
+SymPortal will attempt to deduce sample names automatically from the files.
+If it is unsuccessful in doing so, an error will be raised.
+
+By default the loading will be completed using one process however 
+multiple processors may be utilised using the --num_proc argument.
 ```console
 $ ./main.py --load /path/to/example_data_location --name first_loading --num_proc 3
 ```
-The ```--data_sheet``` flag may also be applied for loadings (recommended). 
-By applying this flag and passing the full path to a data sheet meta information may be associated to the **DataSetSample** objects held in the SymPortal database. 
+The ```--data_sheet``` flag may also be applied for loadings.
+This is recommended.
+By applying this flag, and passing the full path to a data sheet, meta information may be associated 
+to the **DataSetSample** objectsthat will be generated as part of the data loading.
 Currently the meta information that is associated to a **DataSetSample** is limited to the pre-labelled column headers 
 provided in the [blank data sheet](https://drive.google.com/file/d/1TNVreqCdqkoFNtCXVtmg8BgxWa4fclEY/view?usp=sharing). 
 However, users may populate the data sheet with additional information in the columns to the right of the 
 pre-labelled headers with no detriment to the loading.
-For the purposes of the Smith et al example submission here a pre-populated data sheet has been provided in the [google drive folder](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing) containing the data.
-When running your own submission use the [blank data sheet](https://drive.google.com/file/d/1TNVreqCdqkoFNtCXVtmg8BgxWa4fclEY/view?usp=sharing).
+For the purposes of the Smith et al example submission here a pre-populated 
+data sheet has been provided in the 
+[google drive folder](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing) 
+containing the data.
+When running your own submission use the 
+[blank data sheet](https://drive.google.com/file/d/1TNVreqCdqkoFNtCXVtmg8BgxWa4fclEY/view?usp=sharing) as a template.
 
 To run the data loading with the provided data sheet in this example:
 ```console
 $ ./main.py --load /path/to/example_data_location --name first_loading --num_proc 3 --data_sheet /path/to/example_data_location/smith_et_al_meta_input.xlxs
 ```
-Passing a data sheet at loading also allows for custom sample names to be associated to each of the fastq.gz pairs. If no data sheet is provided, sample names will be generated automatically from the name of the respective fastq.gz pairs.
+Passing a data sheet at loading also allows for custom sample names 
+to be associated to each of the sequencing file pairs. 
+If no data sheet is provided, 
+sample names will be generated automatically from the name of the respective fastq.gz pairs.
 
+##### Loading samples from multiple directories
+The use of a datasheet also allows sequencing files to be input from multiple directories.
+If a full path to a sequencing file, rather than just a filename is provided in the datasheet 
+(in the `fastq_fwd_file_name` or `fastq_rev_file_name` columns), the provided path will be used for submission
+rather than looking for a filename in the directory provided as an argument to the `--load` argument.
+**NB** A directory still needs to be passed as an argument to the `--load` flag. This directory will be used for 
+temporary outputs that will be deleted at the end of a successful loading or output.
+
+##### Disabling automatic outputs
 To switch off the automatic generation of plots (stacked bar charts for the count tables and scatter plots of the clade separated PCoA coordinates), the ```--no_figures``` flag can be passed as an argument.
 ```console
 $ ./main.py --load /path/to/example_data_location --name first_loading --num_proc 3 --data_sheet /path/to/example_data_location/smith_et_al_meta_input.xlxs --no_figures
