@@ -98,6 +98,9 @@ All outputs related to ordination information are clade separated given that seq
 
 `.png` and `.svg` files contain scatter plots of the first two coordinates in the corresponding `.csv` file.
 
+Files containing `_no_sqrt` have not had a square root transformation applied. Those that have
+contain `_sqrt`.
+
 ### Further information
 #### sequence nucleotide information
 a `.fasta` file is output that details the nucleotide sequences for each of the output sequences.

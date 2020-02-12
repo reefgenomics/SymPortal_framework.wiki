@@ -230,16 +230,31 @@ $ ./main.py --print_output_types_sample_set 1221,1222,1223,1224,6748,4789, --dat
 ***
 
 ### Generating within clade, pairwise distances and PCoA
-Pairwise distances and Principal Coordinate Analyses may be generated as either between sample or between ITS2 type profile.
-Distance matrices may be generated either by a BrayCurtis- or UniFrac-based methodology.
-The BrayCurtis method is faster and requires no additional dependencies.
-BrayCurtis, due to its lack of thrid party program requirements, is run as default.
-However, BrayCurtis can perform less optimally than the UniFrac method when comparing very closely related ITS2 sequence profiles.
-The UniFrac methodology requires more time to compute and additional dependencies.
-Please see [this](https://github.com/SymPortal/SymPortal_framework/wiki/SymPortal-setup#6-third-party-dependencies) section in the wiki regarding additional dependencies.
-To use a UniFrac based methodology rather than the default BrayCurtis methodology pass `--distance_method unifrac`.
+Pairwise dissimilarity distances and Principal Coordinate Analyses coordinates(from those distances) 
+may be generated as between 
+sample or between ITS2 type profiles.
+Distance matrices may be generated either by a BrayCurtis- or a UniFrac-derived methodology.
+By default SymPortal will attempt to produce distance outputs based on both the BrayCurtis and UniFrac methodologies.
+Additionally, two sets of each will be produced, one with a square root transformation applied to the sequencing 
+count data, and one without.
 
-N.B. when calculating between ITS2 type profile distances, the `--data_analysis_id` must always be provided with the UID of the data analysis the ITS2 type profiles were predicted from being supplied (see examples below).
+The BrayCurtis method is faster and requires no additional dependencies.
+However, BrayCurtis can perform less optimally than the UniFrac method when comparing 
+very closely related ITS2 sequence profiles.
+The UniFrac methodology requires more time to compute (a model test has to be completed and a tree generated) 
+and additional dependencies are required (mafft and iqtree). UniFrac is sometime less optimal when working with a 
+very high number of samples or when there is extremely high sequence diversity. 
+Try both and see which explain the data best.
+SymPortal will automatically check to see if the additional
+dependencies required for Unifrac are found in your PATH. If they are not, only BrayCurtis-derived distance 
+objects will be computed and output.
+The user may choose to only compute either BrayCurtis- or UniFrac- derived distances by applying either `braycurtis` or 
+`unifrac` to the `--distance_method` flag. e.g. `--distance_method unifrac`.
+
+Please see [this](https://github.com/SymPortal/SymPortal_framework/wiki/SymPortal-setup#6-third-party-dependencies) section in the wiki regarding additional dependencies.
+
+N.B. when calculating between ITS2 type profile distances, the `--data_analysis_id` must always be provided with the 
+UID of the data analysis the ITS2 type profiles were predicted from (see examples below).
 
 Distances may be generated using three different input methods:
 
