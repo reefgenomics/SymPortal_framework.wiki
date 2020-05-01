@@ -16,6 +16,9 @@ See the associated manuscript
 * [Run](https://github.com/SymPortal/SymPortal_framework/wiki/Running-SymPortal) a local SymPortal analysis.
 * [Query](https://github.com/didillysquat/SymPortal_framework/wiki/Querying-the-SymPortal-database) your new SymPortal database.
 
+#### Documentation for previous versions
+Starting with v0.3.17. See [here](https://github.com/SymPortal/SymPortal_framework/wiki/Running-SymPortal/docs_previous_versions)
+
 #### Submitting data to the remote instance hosted at SymPortal.org
 
 Whilst we would very much like to have a 'submit data' button on the webpage 
