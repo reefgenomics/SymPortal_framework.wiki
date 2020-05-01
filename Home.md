@@ -4,9 +4,8 @@ For a brief introduction to the SymPortal framework see [here](https://github.co
 
 ### The SymPortal manuscript
 
-The manuscript associated with the SymPortal is accepted at Molecular Ecology Resources 
-([here](https://onlinelibrary.wiley.com/doi/abs/10.1111/1755-0998.13004)) 
-and will be available online, open access, soon.
+See the associated manuscript 
+[here](https://onlinelibrary.wiley.com/doi/abs/10.1111/1755-0998.13004).
 
 ### Running SymPortal
 
