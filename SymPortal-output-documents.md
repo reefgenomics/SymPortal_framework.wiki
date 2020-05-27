@@ -39,7 +39,7 @@ Quality control information is grouped in with the post-MED count tables. There 
 3. `abund_only` containing only the abundance info
 
 For the tables that contain meta info, the first column of the table is the database UID of the sample in question. The sample name is detailed, next followed by 11 quality control parameter results that are:
-* _raw_contigs_ - The number of reads after mothurs make.contigs command is run
+* _raw_contigs_ - The number of reads after mothur's make.contigs command is run
 * _post_qc_absolute_seqs_ - The absolute number of reads remaining after basic mothur-based quality control has been completed (not including size discrimination)
 * _post_qc_unique_seqs_ - The unique (distinct) number of reads remaining after basic mothur-based quality control has been completed (not including size discrimination). I.e. the number of lines in the the mothur generated .names file.
 * _post_taxa_id_absolute_symbiodinium_seqs_ - The absolute number of reads remaining after quality control and taxonomic screening (for Symbiodiniaceae sequences) has been completed.
