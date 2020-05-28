@@ -70,8 +70,8 @@ It is organised with ITS2 type profiles horizontally and samples vertically. For
 * _Clade_ - The clade of the ITS2 type profile object
 * _Majority ITS2 sequence_ - A list of the sequences used to define the ITS2 type profile that were as the most abundant sequence in any one of the samples that were found to contain the type.
 * _Associated species_ - A list of formal species descriptions that contain ITS2 information that is related to the ITS2 type profile in question. N.B. This does NOT mean that the ITS2 type profile IS representative of these species.
-* _ITS2 type abundance local_ - The number of samples in which the ITS2 type profile was found within the set of samples output.
-* _ITS2 type abundance DB_ - The number of samples in which the ITS2 type profile was found within the entire SymPortal database from which the analysis was conducted.
+* _ITS2 profile abundance local_ - The number of samples in which the ITS2 type profile was found within the set of samples output.
+* _ITS2 profile abundance DB_ - The number of samples in which the ITS2 type profile was found within the entire SymPortal database from which the analysis was conducted.
 * _ITS2 type profile_ - The name of the ITS2 type profile.
 
 In the first column, under the ITS2 type profile meta information is the sample uid.
