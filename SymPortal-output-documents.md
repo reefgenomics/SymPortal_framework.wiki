@@ -51,7 +51,15 @@ For the tables that contain meta info, the first column of the table is the data
 * _post_med_absolute_ - The absolute number of sequences deposited into the database having gone through all QC, taxonomic screening and MED analysis.
 * _post_med_unique_ - The unique (distinct) number of sequences deposited into the database having gone through all QC, taxonomic screening and MED analysis.
 
-Following the QC reporting columns, the number of sequences that did not have a name associated with them are summated, split by clade.
+Following the QC reporting columns, the number of sequences that did not have a name associated 
+with them are summated, split by clade.
+E.g. _noName Clade C_ will contain the total number of sequences from clade C (_Cladocopium_) that did not 
+have an alphanumeric name associated to them for the given sample. These 'noName' sequences have 
+been given identifiers in the form XXX_<clade>.
+Do note: the individual abundances of these sequences are given in the count columns of the table.
+And, sequences without assigned alphanumeric names may still be used as DIVs in local instances of SymPortal.
+In the remote instance of SymPortal, all sequences used as DIVs will have alphanumeric names generated for them
+automatically if they are not already named.
 
 Then, the meta info for the samples is reported (as submitted using the data_sheet).
 
