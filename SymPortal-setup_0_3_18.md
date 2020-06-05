@@ -14,7 +14,13 @@ You will find a file in your chosen directory named: **settings_blank.py**.
 
 Rename this file to **settings.py**.
 
-Generate a bespoke secret key [here](https://www.miniwebtool.com/django-secret-key-generator/) and paste it into your settings.py file so that:
+Generate a bespoke secret key on the command line using:
+
+`$ base64 /dev/urandom | head -c50`
+
+or by visiting this site [here](https://www.miniwebtool.com/django-secret-key-generator/).
+
+Paste it into your settings.py file so that:
 
 `SECRET_KEY = ''`
 
@@ -26,7 +32,9 @@ Save the modified **settings.py**.
 
 #### 2b. Configure sp_config.py
 
-Replace the value for the `user_name` and `user_email` variables in the **sp_config.py** file.
+Rename the **sp_config_blank.py** file to **sp_config.py**.
+
+Replace the value for the `user_name` and `user_email` variables in the **sp_config_blank.py** file.
 
 e.g. 
 
