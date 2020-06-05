@@ -39,7 +39,7 @@ Quality control information is grouped in with the post-MED count tables. There 
 3. `abund_only` containing only the abundance info
 
 For the tables that contain meta info, the first column of the table is the database UID of the sample in question. The sample name is detailed, next followed by 11 quality control parameter results that are:
-* _raw_contigs_ - The number of reads after mothurs make.contigs command is run
+* _raw_contigs_ - The number of reads after mothur's make.contigs command is run
 * _post_qc_absolute_seqs_ - The absolute number of reads remaining after basic mothur-based quality control has been completed (not including size discrimination)
 * _post_qc_unique_seqs_ - The unique (distinct) number of reads remaining after basic mothur-based quality control has been completed (not including size discrimination). I.e. the number of lines in the the mothur generated .names file.
 * _post_taxa_id_absolute_symbiodinium_seqs_ - The absolute number of reads remaining after quality control and taxonomic screening (for Symbiodiniaceae sequences) has been completed.
@@ -78,8 +78,8 @@ It is organised with ITS2 type profiles horizontally and samples vertically. For
 * _Clade_ - The clade of the ITS2 type profile object
 * _Majority ITS2 sequence_ - A list of the sequences used to define the ITS2 type profile that were as the most abundant sequence in any one of the samples that were found to contain the type.
 * _Associated species_ - A list of formal species descriptions that contain ITS2 information that is related to the ITS2 type profile in question. N.B. This does NOT mean that the ITS2 type profile IS representative of these species.
-* _ITS2 type abundance local_ - The number of samples in which the ITS2 type profile was found within the set of samples output.
-* _ITS2 type abundance DB_ - The number of samples in which the ITS2 type profile was found within the entire SymPortal database from which the analysis was conducted.
+* _ITS2 profile abundance local_ - The number of samples in which the ITS2 type profile was found within the set of samples output.
+* _ITS2 profile abundance DB_ - The number of samples in which the ITS2 type profile was found within the entire SymPortal database from which the analysis was conducted.
 * _ITS2 type profile_ - The name of the ITS2 type profile.
 
 In the first column, under the ITS2 type profile meta information is the sample uid.
