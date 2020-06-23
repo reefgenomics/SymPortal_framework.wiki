@@ -138,16 +138,18 @@ This will perform a data loading and a data analysis followed by a cleanup.
 
 The end of the output should look similar to:
 ```console
-Plotting between its2 type profile distances
-Distance plots output to:
-/Users/humebc/Documents/testing_2/SymPortal_framework/outputs/analyses/1/between_its2_type_profile_distances/C/2019-01-29_06-38-26.198583_between_its2_type_prof_dist_clade_C.svg
-/Users/humebc/Documents/testing_2/SymPortal_framework/outputs/analyses/1/between_its2_type_profile_distances/C/2019-01-29_06-38-26.198583_between_its2_type_prof_dist_clade_C.png
-data_analysis ID is: 1
-Analysis testing SUCCESSFUL
-Deleting /Users/humebc/Documents/testing_2/SymPortal_framework/outputs/analyses/1
-Output directory deleted
-test data_analysis 1 deleted
-testing complete
+ANALYSIS COMPLETE: DataAnalysis:
+	name: testing
+	UID: 1
+
+DataSet analysis_complete_time_stamp: 2020-06-23_13-21-54.293011
+
+
+
+Cleaning up after previous data analysis test: 1
+Deleting /home/humebc/delete_me/SymPortal_framework/outputs/analyses/1
+Cleaning up after previous data loading test: 1
+Deleting /home/humebc/delete_me/SymPortal_framework/outputs/loaded_data_sets/1
 ```
 
 #### A.1. Running the django_tests in the pycharm debugger (if you don't know what this is, ignore it)

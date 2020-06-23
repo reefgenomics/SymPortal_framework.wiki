@@ -18,16 +18,18 @@ This will perform two loadings and one data analysis.
 
 The end of the output should look similar to:
 ```console
-Plotting between its2 type profile distances
-Distance plots output to:
-/Users/humebc/Documents/testing_2/SymPortal_framework/outputs/analyses/1/between_its2_type_profile_distances/C/2019-01-29_06-38-26.198583_between_its2_type_prof_dist_clade_C.svg
-/Users/humebc/Documents/testing_2/SymPortal_framework/outputs/analyses/1/between_its2_type_profile_distances/C/2019-01-29_06-38-26.198583_between_its2_type_prof_dist_clade_C.png
-data_analysis ID is: 1
-Analysis testing SUCCESSFUL
-Deleting /Users/humebc/Documents/testing_2/SymPortal_framework/outputs/analyses/1
-Output directory deleted
-test data_analysis 1 deleted
-testing complete
+ANALYSIS COMPLETE: DataAnalysis:
+	name: testing
+	UID: 1
+
+DataSet analysis_complete_time_stamp: 2020-06-23_13-21-54.293011
+
+
+
+Cleaning up after previous data analysis test: 1
+Deleting /home/humebc/delete_me/SymPortal_framework/outputs/analyses/1
+Cleaning up after previous data loading test: 1
+Deleting /home/humebc/delete_me/SymPortal_framework/outputs/loaded_data_sets/1
 ```
 
 ***
@@ -110,6 +112,7 @@ To switch off the ordination component of the data_loading the ```--no_ordinatio
 $ ./main.py --load /path/to/example_data_location --name first_loading --num_proc 3 --data_sheet /path/to/example_data_location/smith_et_al_meta_input.xlxs --no_ordinations
 ```
 Both the ```--no_figures``` and ```--no_ordinations``` flags may be passed simultaneously.
+Alternatively the `--no_output` flag may be passed.
 
 ##### A note on running SymPortal with multiple processors
 SymPortal has been designed to take advantage of multi-processor environments and is parallelised wherever possible.
@@ -160,7 +163,7 @@ e.g.
 $ ./main.py --analyse 1,2,5 --name second_analysis --num_proc 3
 ```
 
-Similar to running a DataSet loading, the ```--no_figures``` and ```--no_ordinations``` flags may be passed (no figure output; no ordination or similarity calculations).
+Similar to running a DataSet loading, the ```--no_figures```, ```--no_ordinations``` and `--no_output` flags may be passed (no figure output; no ordination or similarity calculations; no outputs).
 
 N.B. only the datasets that have been listed as part of the ```--analyse``` command (e.g. datasets with UIDs 1, 2, and 5 above) will be used to generate ITS2 type profiles. E.g. if there was another dataset loaded into the database (e.g. UID 6) this dataset would have absolutely no influence of the analysis results for the above command.
 
@@ -216,7 +219,7 @@ the above outputs for a given set of DataSetSample objects (samples).
 These samples can be from multiple DataSet objects.
 
 To output the ITS2 sequence count tables for a collection of samples, irrespective of a fixed collection of DataSet 
-objects, a commar separated value you can be passed to the ``--print_output_seqs_sample_set`` flag.
+objects, a comma separated value can be passed to the ``--print_output_seqs_sample_set`` flag.
 
 ```console
 $ ./main.py --print_output_seqs_sample_set 1221,1222,1223,1224,6748,4789 --num_proc 3
@@ -250,8 +253,6 @@ dependencies required for Unifrac are found in your PATH. If they are not, only 
 objects will be computed and output.
 The user may choose to only compute either BrayCurtis- or UniFrac- derived distances by applying either `braycurtis` or 
 `unifrac` to the `--distance_method` flag. e.g. `--distance_method unifrac`.
-
-Please see [this](https://github.com/SymPortal/SymPortal_framework/wiki/SymPortal-setup#6-third-party-dependencies) section in the wiki regarding additional dependencies.
 
 N.B. when calculating between ITS2 type profile distances, the `--data_analysis_id` must always be provided with the 
 UID of the data analysis the ITS2 type profiles were predicted from (see examples below).
