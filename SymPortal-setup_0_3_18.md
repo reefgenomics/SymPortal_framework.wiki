@@ -48,10 +48,10 @@ You will not be contacted on this email, it will only be used to log your detail
 #### 3. Create a conda environment
 The requirements for SymPortal can all be satisfied using [Conda](https://conda.io).
 
-Create the conda environment using the symportal_python.yml
+Create the conda environment using the symportal_env.yml
 
 ```console
-$ conda env create -f symportal_python.yml
+$ conda env create -f symportal_env.yml
 ```
 
 #### 4. Creating the database
