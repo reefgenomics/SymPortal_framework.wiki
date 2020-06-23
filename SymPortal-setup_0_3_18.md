@@ -50,6 +50,8 @@ The requirements for SymPortal can all be satisfied using [Conda](https://conda.
 
 Create the conda environment using the symportal_env.yml
 
+Your conda base will need to be up to date (`$ conda update -n base conda`).
+
 ```console
 $ conda env create -f symportal_env.yml
 ```
@@ -120,7 +122,7 @@ this: [populate_db_ref_seqs.py](https://github.com/SymPortal/SymPortal_framework
 
 Simply run:
 ```shell
-$ python3.6 populate_db_ref_seqs.py
+$ python3 populate_db_ref_seqs.py
 ```
 
 
