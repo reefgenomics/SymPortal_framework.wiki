@@ -1,6 +1,6 @@
 * #### [Welcome](https://github.com/SymPortal/SymPortal_framework/wiki/Home)
 
-* #### [SymPortal setup](https://github.com/SymPortal/SymPortal_framework/wiki/SymPortal-setup)
+* #### [SymPortal setup](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_SymPortal-setup)
     * **[Getting SymPortal](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_SymPortal-setup#1-download-the-latest-release-and-decompress-in-your-chosen-working-directory)**
     * **[Configuration files](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_SymPortal-setup#2a-configure-settingspy)**
     * **[Python environment setup](https://github.com/didillysquat/SymPortal_framework/wiki/0_3_18_SymPortal-setup#3-setting-up-the-python-environment)**
