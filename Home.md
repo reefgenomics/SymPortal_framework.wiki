@@ -12,9 +12,9 @@ See the associated manuscript
 
 #### Getting started with a local instance of the SymPortal framework
 
-* [Set up](https://github.com/SymPortal/SymPortal_framework/wiki/SymPortal-setup) SymPortal on your machine.
-* [Run](https://github.com/SymPortal/SymPortal_framework/wiki/Running-SymPortal) a local SymPortal analysis.
-* [Query](https://github.com/didillysquat/SymPortal_framework/wiki/Querying-the-SymPortal-database) your new SymPortal database.
+* [Set up](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_SymPortal-setup) SymPortal on your machine.
+* [Run](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_Running-SymPortal) a local SymPortal analysis.
+* [Query](https://github.com/didillysquat/SymPortal_framework/wiki/0_3_18_Querying-the-SymPortal-database) your new SymPortal database.
 
 #### Documentation for previous versions
 Starting with v0.3.17. See [here](https://github.com/SymPortal/SymPortal_framework/wiki/Previous-version-documentation)
