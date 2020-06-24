@@ -48,7 +48,7 @@ In this step, SymPortal will perform all quality control filtering of the sequen
 sequence data into database objects such as **DataSet**, **DataSetSample**, **CladeCollection**, 
 **DataSetSampleSequence** and **ReferenceSequence**.
 For more information on the database objects and how to query the database, please see 
-the [Querying the SymPortal database page](https://github.com/didillysquat/SymPortal_framework/wiki/Querying-the-SymPortal-database). 
+the [Querying the SymPortal database page](https://github.com/didillysquat/SymPortal_framework/wiki/Querying-the-SymPortal-database_0_3_18). 
 As part of a DataSet loading, SymPortal will output a count table of the ITS2 sequences returned from each 
 of the **DataSetSample**s in the **DataSet**. A plot visualizing this count table will also be produced. 
 In addition, SymPortal will generate clade separated, between sample pairwise distance matrices 
