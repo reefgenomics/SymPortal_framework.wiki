@@ -90,6 +90,18 @@ The average abundance of each of the sequence, as well as the standard deviation
 
 The references relating to the associated Symbiodiniaceae species is listed in the `additional_info.txt` file as is the meta information relating to the analysis.
 
+**NB** You should not expect the relative abundances of ITS2 type profiles to sum to 1 for a given sample.
+In some cases this may be the case, but in general it will not. 
+The relative abundance for a given sample-ITS2 type profile
+combination is the summed abundances of the sequences 
+represented by the DIVs that make up that profile as a proportion of the total number of 
+sequences returned in that sample.
+
+For example: If a sample contains only 3 sequences, C1, C2 and C3 of absolute abundances 100, 200 and 200, respectively,
+and only 1 profile was predicted for this sample that was C1-C2, then the relative abundance of this ITS2 type profile
+would be listed as 0.6 ((100+200)/(100+200+200)). I.e. the 200 C3 sequences were not represented by an ITS2 type 
+profile prediction. As such, 0.4 or 40% of the sequences were "unaccounted for" in the ITS2 type profile predictions.
+
 ### Stacked bar plots
 The plots for both the sequences and ITS2 type profiles are designed to give a quick overview of the results. 
 #### Sequences
