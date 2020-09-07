@@ -1,5 +1,7 @@
 This page describes how to access the data stored in your SymPortal database.
 
+It applies to versions V0.3.18 and V0.3.19.
+
 # Contents
 
 * [**The Django interface**](#the-django-interface)

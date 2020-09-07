@@ -1,6 +1,8 @@
 To set up a local instance of the SymPortal analytical framework follow the directions below.
 SymPortal is designed to run in a MacOS or Linux environment.
 
+This setup applies to SymPortal versions V0.3.18 and V0.3.19.
+
 #### 1. Obtain a copy of the code
 
 Dowload the
