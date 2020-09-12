@@ -9,7 +9,8 @@ It will also cover some lower level functionality including:
 * **[Generating within clade, pairwise UniFrac distances and PCoA](https://github.com/SymPortal/SymPortal_framework/wiki/Running-SymPortal#generating-within-clade-pairwise-unifrac-distances-and-pcoa)**
 
 This guide assumes you already have [SymPortal setup](https://github.com/SymPortal/SymPortal_framework/wiki/SymPortal-setup) 
-and uses the same example dataset that is used in the [SymPortal manuscript](https://onlinelibrary.wiley.com/doi/abs/10.1111/1755-0998.13004). This dataset can be downloaded from [here](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing).
+and uses the same example dataset that is used in the [SymPortal manuscript](https://onlinelibrary.wiley.com/doi/abs/10.1111/1755-0998.13004).
+This dataset can be downloaded from [here](https://symportal.org/static/resources/smith_et_al_ISMEJ_example_data.zip).
 
 If you have set up SymPortal correctly, you should be able to run the test.py module successfully.
 Ensure that you are within the SymPortal_framework root directory and you have your virtual environment activated (if you are using one).
