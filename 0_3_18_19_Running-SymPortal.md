@@ -37,8 +37,8 @@ Deleting /home/humebc/delete_me/SymPortal_framework/outputs/loaded_data_sets/1
 ***
 
 #### i. Download data
-Download the dataset from [here](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing). 
-Note the directory in which the dataset is saved. 
+Download the dataset from [here](https://symportal.org/static/resources/smith_et_al_ISMEJ_example_data.zip).
+Decompress the .zip and make a note of the directory in which the dataset is saved. 
 This will be used as an input in the following steps.
 
 
@@ -77,15 +77,14 @@ The ```--data_sheet``` flag may also be applied for loadings.
 By applying this flag, and passing the full path to a data sheet, meta information may be associated 
 to the **DataSetSample** objects that will be generated as part of the data loading.
 Currently the meta information that is associated to a **DataSetSample** is limited to the pre-labelled column headers 
-provided in the [blank data sheet](https://drive.google.com/file/d/1TNVreqCdqkoFNtCXVtmg8BgxWa4fclEY/view?usp=sharing). 
+provided in the [blank data sheet](https://symportal.org/static/resources/SymPortal_datasheet_20190419.xlsx). 
 However, users may populate the data sheet with additional information in the columns to the right of the 
 pre-labelled headers with no detriment to the loading.
 For the purposes of the Smith et al example submission used here, a pre-populated 
 data sheet has been provided in the 
-[google drive folder](https://drive.google.com/drive/folders/1qOZy7jb3leU_y4MtXFXxy-j1vOr1U-86?usp=sharing) 
-containing the data.
+[example dataset](https://symportal.org/static/resources/smith_et_al_ISMEJ_example_data.zip).
 When running your own submission use the 
-[blank data sheet](https://drive.google.com/file/d/1TNVreqCdqkoFNtCXVtmg8BgxWa4fclEY/view?usp=sharing) as a template.
+[blank data sheet](https://symportal.org/static/resources/SymPortal_datasheet_20190419.xlsx) as a template.
 
 To run the data loading with the provided data sheet in this example:
 ```console
