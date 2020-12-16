@@ -1,16 +1,16 @@
 * #### [Welcome](https://github.com/SymPortal/SymPortal_framework/wiki/Home)
 
-* #### [SymPortal setup](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_SymPortal-setup)
+* #### [SymPortal setup](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_19_SymPortal-setup)
     
-* #### [Running SymPortal](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_Running-SymPortal)
-    * **[Loading data](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_Running-SymPortal#loading-data)**
-    * **[Running an analysis](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_Running-SymPortal#running-an-analysis)**
-    * **[Data output](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_Running-SymPortal#data-output---independent-of-loading-or-analysis)**
-    * **[Distances & Ordinations](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_Running-SymPortal#generating-within-clade-pairwise-distances-and-pcoa)**
+* #### [Running SymPortal](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_19_Running-SymPortal)
+    * **[Loading data](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_19_Running-SymPortal#loading-data)**
+    * **[Running an analysis](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_19_Running-SymPortal#running-an-analysis)**
+    * **[Data output](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_19_Running-SymPortal#data-output---independent-of-loading-or-analysis)**
+    * **[Distances & Ordinations](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_19_Running-SymPortal#generating-within-clade-pairwise-distances-and-pcoa)**
 
-* #### [Querying the SymPortal database](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_Querying-the-SymPortal-database)
-    * [**The Django interface**](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_Querying-the-SymPortal-database#the-django-interface)
-    * [**Interacting with your database**](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_Querying-the-SymPortal-database#interacting-with-your-database)
+* #### [Querying the SymPortal database](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_19_Querying-the-SymPortal-database)
+    * [**The Django interface**](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_19_Querying-the-SymPortal-database#the-django-interface)
+    * [**Interacting with your database**](https://github.com/SymPortal/SymPortal_framework/wiki/0_3_18_19_Querying-the-SymPortal-database#interacting-with-your-database)
 
 * #### [The SymPortal logic](https://github.com/didillysquat/SymPortal_framework/wiki/The-SymPortal-logic)
     * [**Introduction to SymPortal**](https://github.com/didillysquat/SymPortal_framework/wiki/The-SymPortal-logic#a-brief-introduction-to-symportal)
