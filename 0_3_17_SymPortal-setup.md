@@ -131,11 +131,11 @@ To ensure that SymPortal maintains good agreement with the important sequence na
 
 A SymPortal analysis run locally is not integrated with the central SymPortal.org database. Whilst the local analysis could also generate alphanumeric identifiers, doing so would risk assigning alphanumeric identifiers that were inconsistent with the SymPortal.org database. I.e. more than one name could be associated to a single sequence or vice versa. To prevent an inconsistent mapping from arising, local runs of SymPortal do not generate alphanumeric identifiers for sequences that are currently unnamed. For DIVs output from local analyses, an alphanumeric identifier will be used if available; otherwise the UID from the local database will be used instead.
 
-However, to aid in the identification of ITS2 type profiles and ITS2 sequences output from local analyses, a file containing a recent copy of all named sequences from the current SymPortal.org database is provided in [refSeqDB.fa](https://github.com/SymPortal/SymPortal_framework/tree/master/symbiodiniumDB).
+However, to aid in the identification of ITS2 type profiles and ITS2 sequences output from local analyses, a file containing a recent copy of all named sequences from the current SymPortal.org database is provided in [refSeqDB.fa](https://github.com/SymPortal/SymPortal_framework/tree/master/symbiodiniaceaeDB).
 
 #### 5.1. Populating reference_sequences
 
-To make use of the sequences contained in the [refSeqDB.fa](https://github.com/SymPortal/SymPortal_framework/tree/master/symbiodiniumDB) file, they must be input to the local database. A standalone script has been provided to do this: [populate_db_ref_seqs.py](https://github.com/SymPortal/SymPortal_framework/tree/master/populate_db_ref_seqs.py).
+To make use of the sequences contained in the [refSeqDB.fa](https://github.com/SymPortal/SymPortal_framework/tree/master/symbiodiniaceaeDB) file, they must be input to the local database. A standalone script has been provided to do this: [populate_db_ref_seqs.py](https://github.com/SymPortal/SymPortal_framework/tree/master/populate_db_ref_seqs.py).
 
 Simply run:
 ```shell

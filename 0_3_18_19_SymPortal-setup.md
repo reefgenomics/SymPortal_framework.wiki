@@ -113,12 +113,12 @@ will be used if available; otherwise the UID from the local database will be use
 
 However, to aid in the identification of ITS2 type profiles and ITS2 sequences output from local analyses,
  a file containing a recent copy of all named sequences from the current SymPortal.org database is 
- provided in [refSeqDB.fa](https://github.com/SymPortal/SymPortal_framework/tree/master/symbiodiniumDB).
+ provided in [refSeqDB.fa](https://github.com/SymPortal/SymPortal_framework/tree/master/symbiodiniaceaeDB).
 
 #### 5.1. Populating reference_sequences
 
 To make use of the sequences contained in the 
-[refSeqDB.fa](https://github.com/SymPortal/SymPortal_framework/tree/master/symbiodiniumDB) file, 
+[refSeqDB.fa](https://github.com/SymPortal/SymPortal_framework/tree/master/symbiodiniaceaeDB) file, 
 they must be input to the local database. A standalone script has been provided to do 
 this: [populate_db_ref_seqs.py](https://github.com/SymPortal/SymPortal_framework/tree/master/populate_db_ref_seqs.py).
 
