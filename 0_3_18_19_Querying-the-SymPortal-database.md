@@ -1,6 +1,6 @@
 This page describes how to access the data stored in your SymPortal database.
 
-It applies to versions V0.3.18 and V0.3.19.
+It applies to versions v0.3.18 - v0.3.20.
 
 # Contents
 

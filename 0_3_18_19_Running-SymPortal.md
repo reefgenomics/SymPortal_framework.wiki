@@ -1,6 +1,6 @@
 This section will guide you through the 2 main steps of running a SymPortal analysis:
 
-It applies to versions V0.3.18 and V0.3.19.
+It applies to versions v0.3.18 - v0.3.20.
 * **[Loading data](https://github.com/SymPortal/SymPortal_framework/wiki/Running-SymPortal#loading-data)**
 * **[Running an analysis](https://github.com/SymPortal/SymPortal_framework/wiki/Running-SymPortal#running-an-analysis)**
 
