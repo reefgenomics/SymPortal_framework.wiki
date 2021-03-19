@@ -27,7 +27,7 @@ As such, there will be no open database license agreement.
 The SymPortal code and all other content in the GitHub repository is provided under the [GNU General Public License v3.0](https://github.com/didillysquat/SymPortal_framework/blob/master/LICENSE.txt).
 
 ### Public accessibility of SymPortal resources associated with published work
-Once users have successful published work associated with a SymPortal DataSet of Study
+Once users have successfully published work associated with a SymPortal DataSet or Study
 in an academic journal, the associated SymPortal resources
 (i.e. DataSet, Study, DataSetSample and ReferenceSequence objects as well as
  meta information such as sample location and taxa), will then be considered
@@ -37,7 +37,7 @@ for viewing and download via the SymPortal DataExplorer at symportal.org.
 These resources will also be integrated into results of other users' analyses 
 (although this functionality is still in development).
 
-Submission and release of raw sequencing data to a sequencing read database,
+Submission and release of raw sequencing data to a sequence read database,
 for example the NCBI Sequence Read Archive, will trigger the same public availability
 as publishing in an academic journal.
 
@@ -55,9 +55,11 @@ As part of general responsible publishing practices it is also expected that use
 archive and document the exact SymPortal output set used in a given publication.
 This will generally include sequence count tables, between-sample and between-profile
 distances, the associated .fasta file and any other resources used.
-This is easily achieved at resources such as Dryad or Zenodo.
+This is easily achieved at resources such as [Dryad](https://datadryad.org/stash)
+or [Zenodo](https://zenodo.org/).
 The DOI provided by these resources should be included in the publication.
 Doing so will maximise reproducibility of results.
+
 While SymPortal resources associated with publications will be made publicly available
 via symportal.org's DataExplorer the results available for a given 
 DatSet and DataAnalysis combination may differ from
@@ -67,15 +69,5 @@ is available to the search algorithms)
 
 ### Updates of the SymPortal database and analyses
 
-Presently, loadings to the remote SymPortal instance are relatively infrequent.
-As such, new analyses are conducted for every new submission of data.
-However, as submissions of data – hopefully – become more frequent, running a new analysis for every newly submitted dataset will become impractical.
-Rather, datasets will be loaded to the SymPortal remote database as they are received on a continuous basis, but analyses of the datasets housed in the remote database will be conducted at set intervals (likely once a week to begin with).
-Researchers submitting to the remote instance of SymPortal will therefore have to wait until the next analysis is run before having access to their outputs.
-
-With every new dataset loaded into the SymPortal framework’s database, the amount of sequencing information available for use in the SymPortal analysis will increase.
-Effectively, each sequential analysis will have access to a more resource-rich version of the database.
-In this way, subtle differences between the identities of the ITS2 type profiles discovered in consecutive analyses may occur as SymPortal’s power to resolve improves.
-As such, when comparing outputs from two different SymPortal analyses it will be helpful to consider which datasets from the SymPortal database were included in the given analyses.
-For this reason, every analysis count table output will provide the UID of the analysis it is related to.
-From this information, a list of the datasets that were incorporated into the analysis may be generated.
+New data analyses are conducted approximately once a week with
+ any new submission included at that time.
