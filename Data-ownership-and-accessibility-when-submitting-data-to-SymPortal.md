@@ -26,12 +26,44 @@ No public access will be given to the SymPortal remote database.
 As such, there will be no open database license agreement.
 The SymPortal code and all other content in the GitHub repository is provided under the [GNU General Public License v3.0](https://github.com/didillysquat/SymPortal_framework/blob/master/LICENSE.txt).
 
-### Future plans for the accessibility to published, publicly available data
+### Public accessibility of SymPortal resources associated with published work
+Once users have successful published work associated with a SymPortal DataSet of Study
+in an academic journal, the associated SymPortal resources
+(i.e. DataSet, Study, DataSetSample and ReferenceSequence objects as well as
+ meta information such as sample location and taxa), will then be considered
+publicly available. Practically speaking, this means that the data associated with these
+SymPortal resources will be made publicly available (no login required) 
+for viewing and download via the SymPortal DataExplorer at symportal.org.
+These resources will also be integrated into results of other users' analyses 
+(although this functionality is still in development).
 
-In the future, it is the intention of the SymPortal team to publicly display datasets that have been submitted and analysed through SymPortal on the SymPortal.org website once the manuscripts associated with the datasets have been published and the owners of the data have given their consent.
-For each of these publicly displayed datasets the database objects behind them will also be downloadable and a script for automatically loading them into local instances of SymPortal will be provided.
-Equally, a set of database objects that represent all of these publicly displayed datasets will be made available so that users may easily update their local instances of SymPortal.
-In this way, and coupled with the powerful Django API that allows Python3-based [querying of the SymPortal database](https://github.com/didillysquat/SymPortal_framework/wiki/Querying-the-SymPortal-database), the SymPortal framework will become a resource for the whole community.
+Submission and release of raw sequencing data to a sequencing read database,
+for example the NCBI Sequence Read Archive, will trigger the same public availability
+as publishing in an academic journal.
+
+### User archival of sequencing data to NCBI's Sequencing Read Archive (SRA)
+As part of general responsible publishing practices it is expected that users will,
+wherever reasonably possible, submit their raw sequencing reads to a properly curated
+sequencing archive such as the NCBI SRA, usually with associated meta information via a
+BioProject with associated BioSamples.
+
+Importantly, SymPortal is NOT such an archive. Raw sequencing information is NOT stored
+in the SymPortal database.
+
+### User data archival of SymPortal results
+As part of general responsible publishing practices it is also expected that users will
+archive and document the exact SymPortal output set used in a given publication.
+This will generally include sequence count tables, between-sample and between-profile
+distances, the associated .fasta file and any other resources used.
+This is easily achieved at resources such as Dryad or Zenodo.
+The DOI provided by these resources should be included in the publication.
+Doing so will maximise reproducibility of results.
+While SymPortal resources associated with publications will be made publicly available
+via symportal.org's DataExplorer the results available for a given 
+DatSet and DataAnalysis combination may differ from
+those used in the publication due to the way in which the SymPortal algorithms
+predict ITS2 type profiles. (ITS2 type profiles will change as more sequencing information
+is available to the search algorithms)
 
 ### Updates of the SymPortal database and analyses
 
