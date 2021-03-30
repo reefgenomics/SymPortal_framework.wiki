@@ -78,7 +78,7 @@ By contrast, those sequences of the form XXX_\<clade\> have not been used as as 
 remote SymPortal database.
 
 **N.B.** Because novel sequences are not named when running the local instance of SymPortal, some sequeneces may still
-take the XXX_\<clade\> form, even though they have been used in an ITS2 type profile.
+take the XXX_\<clade\> form, even though they have been used in an ITS2 type profile definition.
 
 #### ITS2 type profile count tables
 These tables, similar to the sequence count tables are also provided in both absolute and relative terms.
