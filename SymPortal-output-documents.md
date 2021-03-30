@@ -63,7 +63,22 @@ automatically if they are not already named.
 
 Then, the meta info for the samples is reported (as submitted using the data_sheet).
 
-Finally, the sequences found in samples are listed sorted firstly by clade and then by abundance within the samples output. Samples that do not have a name are designated by their database UID followed by an '_' followed by the clade of the sequence. e.g. 70735_A refers to a sequence from clade A that has a uid of 70735 in the SymPortal database that the sample was loaded to.
+Finally, the sequences found in samples are listed sorted firstly by clade and then by abundance within the samples output.
+Samples that do not have a name are designated by their database UID followed by an '_' followed by the clade of the sequence.
+E.g. 70735_A refers to a sequence from clade A that has a uid of 70735 in the SymPortal database that the sample was loaded to.
+
+##### Defining intragenomic sequence variants (DIVs) and non-DIV sequences
+Not all sequences are DIVs but all DIVs are sequences.
+Only sequences that have been used in an ITS2 type profile defininition are DIVs.
+
+**The difference between sequences of the form XXX_\<clade\> and named sequences such as C1** is that
+the named sequences have been used as a defining intragenomic sequence variant (DIV) in at least
+one ITS2 type profile (from the current dataset being explored or another dataset in the SymPortal remote database).
+By contrast, those sequences of the form XXX_\<clade\> have not been used as as a DIV in any ITS2 type profile in the
+remote SymPortal database.
+
+**N.B.** Because novel sequences are not named when running the local instance of SymPortal, some sequeneces may still
+take the XXX_\<clade\> form, even though they have been used in an ITS2 type profile.
 
 #### ITS2 type profile count tables
 These tables, similar to the sequence count tables are also provided in both absolute and relative terms.
