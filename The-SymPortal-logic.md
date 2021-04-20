@@ -93,45 +93,86 @@ SymPortal takes sets of demultiplexed, paired fastq.gz files as input with a for
 This set of loaded files will be represented in the SymPortal database as an instance of a _**DataSet**_ object. [[top]](#contents)
 
 ## Sequence quality control
-Quality control (QC) of these paired files is performed on a sample by sample basis rather than working on all sequences of all samples together.
-Each sample contained within the DataSet object is represented in the SymPortal database as a DataSetSample object. Quality control of the sequences contained in each of the samples is performed using [mothur](https://www.mothur.org/), the [blast+ suite of executables](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download) and [minimum entropy decomposition](http://merenlab.org/software/med/) (MED). [[top]](#contents)
+Quality control (QC) of these paired files is performed on a sample by sample
+basis rather than working on all sequences of all samples together.
+Each sample contained within the DataSet object is represented in the SymPortal
+database as a DataSetSample object.
+Quality control of the sequences contained in each of the samples is
+performed using [mothur](https://www.mothur.org/), 
+the 
+[blast+ suite of executables](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download) 
+and [minimum entropy decomposition](http://merenlab.org/software/med/) (MED). [[top]](#contents)
 
 ### mothur QC
 The following steps are taken during the mothur-based processing:
 * contiguous sequences are generated (make.contigs); 
-* sequences are screened with maximum ambiguities allowed set to 0 and maximum homopolymer set to 5;
-* sequences are ‘uniqued’ (distinct sequences identified); 
-* singletons and doublets are removed;
-* amplicons are _in silico_ PCRed using the SymVar primer pair (Hume, et al. 2018) allowing 2 forward differences and 2 reverse differences to the primers; 
+* sequences are screened for a minimum overlap of 30bp (screen.seqs);
+* sequences are ‘uniqued’ (distinct sequences identified);
+* amplicons are _in silico_ PCRed using the SymVar primer pair 
+  (Hume, et al. 2018) allowing 2 forward differences and 2 reverse differences to the primers;
 * sequence direction is assessed and sequences are reverse complimented as necessary.
+* sequences with ambiguous base calls are removed (screen.seqs);
+* singletons and doublets are removed (split.abund);
+
 [[top]](#contents)
 
 ### blastn
 #### Primary screening
-The blastn programme from the blast+ suite of executables is used to identify sequence as Symbiodiniaceae or non-Symbiodiniaceae. On a sample by sample basis every sequence of the sample is run against the [symClade.fa](https://github.com/SymPortal/SymPortal_framework/blob/master/symbiodiniaceaeDB/symClade.fa)-based blast database. 
+The blastn programme from the blast+ suite of executables is used to identify sequence as
+Symbiodiniaceae or non-Symbiodiniaceae.
+On a sample by sample basis every sequence of the sample is run against the
+[symClade.fa](https://github.com/SymPortal/SymPortal_framework/blob/master/symbiodiniaceaeDB/symClade.fa)-based
+blast database. 
 
-If a sequence has an identity greater than 80% and a coverage greater than 95% to any sequence in the reference database, it is assumed to be Symbiodiniaceae in origin. [[top]](#contents)
+If a sequence has an identity greater than 80% and a coverage greater than 95% to any sequence in the reference
+database, it is assumed to be Symbiodiniaceae in origin. [[top]](#contents)
 
 #### Secondary screening (remote SymPortal only)
-Sequences that fall below either of these thresholds are put into a bin for further taxonomic identification (this only happens on the remote instance of the SymPortal framework as access to the entire NCBI ‘nt’ database is required; as are the computational resources required to load the ‘nt’ database into memory).
+Sequences that fall below either of these thresholds are put into a bin for further taxonomic
+identification (this only happens on the remote instance of the SymPortal framework as
+access to the entire NCBI ‘nt’ database is required; as are the computational resources required to
+load the ‘nt’ database into memory).
 
-In this process, the binned sequences are run against the [NCBI’s ‘nt’ database](ftp://ftp.ncbi.nlm.nih.gov/blast/db/). The 10 closest matches are identified. If 4 or more of the matches are taxonomically annotated as either Symbiodinium or Symbiodiniaceae, the percentage coverage is above 95%, and the percentage identity match is above 60%, then this sequence is considered Symbiodiniaceae in origin (sequences must also be between 184 and 310bp in length; more below).
+In this process, the binned sequences are run against the
+[NCBI’s ‘nt’ database](ftp://ftp.ncbi.nlm.nih.gov/blast/db/).
+The 10 closest matches are identified.
+If 4 or more of the matches are taxonomically annotated as either Symbiodinium or Symbiodiniaceae,
+the percentage coverage is above 95%, and the percentage identity match is above 60%,
+then this sequence is considered Symbiodiniaceae in origin (sequences must also be between 184 and
+310bp in length; more below).
 
-Importantly, all sequences identified as Symbiodiniaceae in origin at this stage are added to [the symClade.fa fasta](https://github.com/SymPortal/SymPortal_framework/blob/master/symbiodiniaceaeDB/symClade.fa) and the related database objects are remade. The screening of the sequences is then repeated iteratively until no new Symbiodiniaceae sequences are found. Sequences deemed to be Symbiodiniaceae in origin are carried forwards in the analysis. Those sequences deemed to be non-Symbiodiniaceae in origin are written to disk (in the directory of the paired fastq.gz files) for access by the user. [[top]](#contents)
+Importantly, all sequences identified as Symbiodiniaceae in origin at this stage are added to 
+[the symClade.fa fasta](https://github.com/SymPortal/SymPortal_framework/blob/master/symbiodiniaceaeDB/symClade.fa) 
+and the related database objects are remade.
+The screening of the sequences is then repeated iteratively until no new Symbiodiniaceae sequences are found.
+Sequences deemed to be Symbiodiniaceae in origin are carried forwards in the analysis.
+Those sequences deemed to be non-Symbiodiniaceae in origin are written to disk (in the directory of the paired
+fastq.gz files) for access by the user. [[top]](#contents)
 
-### Size screening
-After taxonomic screening Symbiodiniaceae sequences are size screened. This is done with hard cut-offs that were determined empirically as 50 bp +- the average size of the smallest and largest clades (clade A 234 bp, cladeB 266). These cutoffs are max=310, min=184. At this stage, the Symbiodiniaceae sequences are written to disk separated by taxonomic clade (A-I) in preparation for MED analysis. [[top]](#contents)
+At this stage, the Symbiodiniaceae sequences are written to disk separated by 
+taxonomic clade (A-I) in preparation for MED analysis. [[top]](#contents)
 
 ### MED decomposition
-The aim of the minimum entropy decomposition (MED) in the SymPortal pipeline is to identify MED nodes within a given set of sequences and assign each sequence within the dataset to one of these MED nodes.
-In practice, this means that sequences that contain uncommon SNPs, that may otherwise remain unused in the analysis, may count towards the abundance of a more common sequence.
-For a more detailed description of how MED nodes are derived, please see the excellent explanation in the [MED manuscript](https://www.nature.com/articles/ismej2014195).
-In brief, MED nodes are determined by looking at each nucleotide position in the set of sequences, and seeing which of these positions are most informative in differentiating between the sequences of the dataset.
-In practice, the MED nodes resulting from a decomposition analysis are often the more common sequences from the dataset.
+The aim of the minimum entropy decomposition (MED) in the SymPortal pipeline is to 
+identify MED nodes within a given set of sequences and assign each sequence within the 
+dataset to one of these MED nodes.
+In practice, this means that sequences that contain uncommon SNPs, 
+that may otherwise remain unused in the analysis, may count towards the abundance of a more common sequence.
+For a more detailed description of how MED nodes are derived, please see the 
+excellent explanation in the [MED manuscript](https://www.nature.com/articles/ismej2014195).
+In brief, MED nodes are determined by looking at each nucleotide position in the set of sequences, 
+and seeing which of these positions are most informative in differentiating between the sequences of the dataset.
+In practice, the MED nodes resulting from a decomposition analysis are often the more 
+common sequences from the dataset.
 Performing a MED analysis will usually decrease the number of unique sequences in the dataset.
 As such, advantages to computation are also gained from performing a decomposition.
 
-A [MED decomposition is run](https://www.nature.com/articles/ismej2014195) using a dynamic M value set as the largest of 4 or 0.004 * the number of sequences being decomposed. MED nodes are read in from the analysis output and are eventually used to create the _**DataSetSampleSequence**_ and _**ReferenceSequence**_ objects of the database. However, before we take a closer look at these two objects we must first take a closer look at the _**CladeCollection**_ object. [[top]](#contents)
+A [MED decomposition is run](https://www.nature.com/articles/ismej2014195) using a dynamic M value set 
+as the largest of 4 or 0.004 * the number of sequences being decomposed. 
+MED nodes are read in from the analysis output and are eventually used to create 
+the _**DataSetSampleSequence**_ and _**ReferenceSequence**_ objects of the database. 
+However, before we take a closer look at these two objects we must first take a closer 
+look at the _**CladeCollection**_ object. [[top]](#contents)
 
 ## An introduction to the _**CladeCollection**_, _**DataSetSampleSequence**_ and _**ReferenceSequence**_ objects
 Broadly speaking, in the field of Symbiodiniaceae taxonomy (specifically Symbiodiniaceae phylogenetics) all Symbiodiniaceae taxa defined using the ITS2 marker are resolved at, or below, the clade level. Therefore, no Symbiodiniaceae taxa defined with the ITS2 markers may contain intragenomic variants from multiple clades (although multiple Symbiodiniaceae taxa from different clades may reside in a single host). As such, SymPortal subdivides the ITS2 amplicon sequences found in every sample into clade groupings. SymPortal will only attempt to discover ITS2 type profiles (the taxonomic unit of resolution outputted from SymPortal analyses) from any such sample's clade grouping if it contains more than 200 sequences. Any cut-off lower than this may lead to an inability to detect defining intragenomic variants due to insufficient sequencing depth rather than true biological absence . Each collection of these clade grouped sequences from a given sample is represented in the SymPortal database as a _**CladeCollection**_. Given that an analysis will not attempt to search a clade group where the total abundance of the constituent sequences is not above 200, per sample, _**CladeCollection**_ objects will only be made for clade-separated groups of sequences above this threshold. E.g. if a sample contains 1980 clade C sequences, 42192 clade D sequences and 124 clade A sequences, it will have a _**CladeCollection**_ object for each of the clade C and clade D sequences but there will not be a _**CladeCollection**_ object representing the clade A sequences. The sample, will contain two clade collections, despite harbouring representative sequences from three of the Symbiodiniaceae clades.
