@@ -118,7 +118,9 @@ would be listed as 0.6 ((100+200)/(100+200+200)). I.e. the 200 C3 sequences were
 profile prediction. As such, 0.4 or 40% of the sequences were "unaccounted for" in the ITS2 type profile predictions.
 
 ### Stacked bar plots
-The plots for both the sequences and ITS2 type profiles are designed to give a quick overview of the results. 
+The plots for both the sequences and ITS2 type profiles are designed to give a quick overview of the results.
+
+Please note that the legends may not contain all sequences or profiles as it is impossible to represent a large number in a single plot. But, all sequences and profiles are plotted.
 #### Sequences
 If output as part of an analysis, the samples are ordered with those samples containing the most abundant ITS2 type profile being plotted first. If ordered by output as part of loading data into a database, the samples are ordered with those samples containing the most abundant sequences first.
 #### ITS2 type profiles
