@@ -75,6 +75,7 @@ created and located [here](https://github.com/didillysquat/SymPortal_framework/t
 
 Activate your Python environment and change into the **SymPortal_framework** directory. Then run:
 ```shell
+$ conda activate symportal_env
 $ python3 manage.py migrate
 ```
 
