@@ -21,15 +21,12 @@ Starting with v0.3.17. See [here](https://github.com/SymPortal/SymPortal_framewo
 
 #### Submitting data to the remote instance hosted at SymPortal.org
 
-Whilst we would very much like to have a 'submit data' button on the webpage 
-that would allow users to upload their data directly in their browser, 
-this is currently not feasible due to:
-* the size of data uploads, 
-* the user technical expertise required to use some of the more appropriate file transfer protocols, 
-* and importantly the need to safeguard against the attack of the website by mass uploads from robots. 
+All users with a SymPortal account are able to upload their data directly via the
+submission portal that is accessible from the symportal.org homepage once
+signed in.
 
-As a compromise, upload to the remote SymPortal instance is currently achieved via an 
-upload link. To obtain an upload link please email <benjamin.hume@kaust.edu.sa>.
+If you do not already have an account you can email benjamincchume@gmail.com<benjamincchume@gmail.com>
+to get one.
 
 By submitting your data to the central SymPortal.org database you will benefit from the full 
 resolving power of the thousands of samples that have already been analyzed!
