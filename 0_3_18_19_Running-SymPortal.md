@@ -78,14 +78,14 @@ The ```--data_sheet``` flag may also be applied for loadings.
 By applying this flag, and passing the full path to a data sheet, meta information may be associated 
 to the **DataSetSample** objects that will be generated as part of the data loading.
 Currently the meta information that is associated to a **DataSetSample** is limited to the pre-labelled column headers 
-provided in the [blank data sheet](https://symportal.org/static/resources/SymPortal_datasheet_20190419.xlsx). 
+provided in the [blank data sheet](https://symportal.org/static/resources/SymPortal_datasheet_20220722.xlsx). 
 However, users may populate the data sheet with additional information in the columns to the right of the 
 pre-labelled headers with no detriment to the loading.
 For the purposes of the Smith et al example submission used here, a pre-populated 
 data sheet has been provided in the 
 [example dataset](https://symportal.org/static/resources/smith_et_al_ISMEJ_example_data.zip).
 When running your own submission use the 
-[blank data sheet](https://symportal.org/static/resources/SymPortal_datasheet_20190419.xlsx) as a template.
+[blank data sheet](https://symportal.org/static/resources/SymPortal_datasheet_20220722.xlsx) as a template.
 
 To run the data loading with the provided data sheet in this example:
 ```console
