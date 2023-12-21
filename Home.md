@@ -25,7 +25,7 @@ All users with a SymPortal account are able to upload their data directly via th
 submission portal that is accessible from the symportal.org homepage once
 signed in.
 
-If you do not already have an account you can email [benjamincchume@gmail.com](benjamincchume@gmail.com)
+If you do not already have an account you can email [symportal@gmail.com](symportal@gmail.com)
 to get one.
 
 By submitting your data to the central SymPortal.org database you will benefit from the full 
